@@ -1,0 +1,24 @@
+# Strong Enough Repulsion Gathers Any Fixed Number of Holes in the Hubbard Model into One Connected Ferromagnetic Region
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-24)  
+**Permanent record:** https://mathpreprints.org/QFPLX.JKBDS  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25587910  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25587909
+
+## Abstract
+
+Emery, Kivelson and Lin proposed in 1990 that a lightly doped antiferromagnet separates into two phases, one that contains all the holes and an antiferromagnet without holes. We prove this for the Hubbard model with nearest neighbor hops on the square and the simple cubic lattice (d = 2 and d = 3) at large repulsion U, in the following sense. Let R = (U/4)^(1/(d+2)), and consider j holes in the half-filled model on a torus of side ℓR, for any fixed j and ℓ. So the density of the holes is any fixed number in units of R^(-d). In the limit U → ∞ all holes of a ground state lie in one connected region, which at high density can be the whole torus. This region is ferromagnetic: the pairs of neighboring spins in it are in triplet states, apart from a vanishing fraction of them, and the direction of the spins may still turn slowly across it. The spins in the rest of the lattice have the exchange energy of the antiferromagnet. If the density of the holes is at most a fixed multiple of R^(-d), then all holes lie, with a probability close to one, in one cube whose volume is at most a fixed multiple of the volume of the optimal region. This holds on tori of every larger size for the t-J model that belongs to the Hubbard model, and up to a size that is a power of U for the Hubbard model itself. Moreover any number of holes binds, which was known for two holes: the energy of j + k holes is lower than that of j holes and k holes far from each other, by a positive multiple of R^(-2). How large U has to be depends on the number of the holes, so this is not a statement at a fixed U in the thermodynamic limit. For the proof we show that the energy of the holes is given by a problem in the continuum, where j free fermions move in a region in which the direction of the spins may turn, and they pay for the volume of the region and for the turning. The constant in front of the energy of the turning is given by a resistor network, it is 1/(π - 1) on the square lattice. If the optimal region had two parts, they could be moved until they touch, and a small ball could be opened at the contact. This lowers the kinetic energy by more than the volume costs, because at the contact the wave functions of the holes are asymptotically linear functions of the distance from a plane, and the direction of the spins is asymptotically constant.
+
+## Contents
+
+- `paper/one_connected_region_hubbard_model_v1.pdf`: the paper (v1, 25 pages).
+- `paper/one_connected_region_hubbard_model_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

@@ -1,0 +1,877 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\hypersetup{
+  pdftitle={Strong Enough Repulsion Gathers Any Fixed Number of Holes in the Hubbard Model into One Connected Ferromagnetic Region},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\X}{\mathbb{X}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\kb}[1]{\lvert #1\rangle\langle #1\rvert}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+
+\title[Holes in one connected region in the Hubbard model]{Strong Enough Repulsion Gathers Any Fixed Number of Holes in the Hubbard Model into One Connected Ferromagnetic Region}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82D40, 49Q10, 35R35}
+\keywords{Hubbard model, $t$-$J$ model, doped antiferromagnet, phase separation, hole binding, Nagaoka ferromagnetism, strong coupling, shape optimization, Dirichlet eigenvalues, free boundary}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25587910}{December 24, 2026, 04:12 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/QFPLX.JKBDS}{mathpreprints.org/QFPLX.JKBDS}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Emery, Kivelson and Lin proposed in 1990 that a lightly doped antiferromagnet separates into two phases, one that contains all the holes and an antiferromagnet without holes. We prove this for the Hubbard model with nearest neighbor hops on the square and the simple cubic lattice ($d=2$ and $d=3$) at large repulsion $U$, in the following sense. Let $R=(U/4)^{1/(d+2)}$, and consider $j$ holes in the half-filled model on a torus of side $\ell R$, for any fixed $j$ and $\ell$. So the density of the holes is any fixed number in units of $R^{-d}$. In the limit $U\to\infty$ all holes of a ground state lie in one connected region, which at high density can be the whole torus. This region is ferromagnetic: the pairs of neighboring spins in it are in triplet states, apart from a vanishing fraction of them, and the direction of the spins may still turn slowly across it. The spins in the rest of the lattice have the exchange energy of the antiferromagnet. If the density of the holes is at most a fixed multiple of $R^{-d}$, then all holes lie, with a probability close to one, in one cube whose volume is at most a fixed multiple of the volume of the optimal region. This holds on tori of every larger size for the $t$-$J$ model that belongs to the Hubbard model, and up to a size that is a power of $U$ for the Hubbard model itself. Moreover any number of holes binds, which was known for two holes: the energy of $j+k$ holes is lower than that of $j$ holes and $k$ holes far from each other, by a positive multiple of $R^{-2}$. How large $U$ has to be depends on the number of the holes, so this is not a statement at a fixed $U$ in the thermodynamic limit. For the proof we show that the energy of the holes is given by a problem in the continuum, where $j$ free fermions move in a region in which the direction of the spins may turn, and they pay for the volume of the region and for the turning. The constant in front of the energy of the turning is given by a resistor network, it is $1/(\pi-1)$ on the square lattice. If the optimal region had two parts, they could be moved until they touch, and a small ball could be opened at the contact. This lowers the kinetic energy by more than the volume costs, because at the contact the wave functions of the holes are asymptotically linear functions of the distance from a plane, and the direction of the spins is asymptotically constant.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QFPLX.JKBDS}{mathpreprints.org/QFPLX.JKBDS} and \href{https://github.com/david44hello/paper_one-connected-region-hubbard-model/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 04:12 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25587910}{doi:10.5281/zenodo.25587910} (latest \href{https://doi.org/10.5281/zenodo.25587909}{25587909}) \textperiodcentered{} \href{https://github.com/david44hello/paper_one-connected-region-hubbard-model/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Results}
+
+\subsection{The model}
+Let $d=2$ or $3$, let $\Lambda=(\Z/L\Z)^d$ with $L\ge4$ even, and $N=L^d$. The Hubbard model on $\Lambda$ is
+\[
+ H=V_{\rm hop}+\frac U2\sum_{x}(n_x-1)^2,\qquad V_{\rm hop}=-\sum_{\langle x,y\rangle,\sigma}\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big).
+\]
+Here $\langle x,y\rangle$ runs over the bonds, that is, the pairs of nearest neighbors without an order. $E_h$ is the lowest energy with $N-h$ electrons. Let $\Pi$ be the projection onto the states with no doubly occupied site. On its range, with $h$ holes, let
+\[
+ K=\Pi V_{\rm hop}\Pi+2dh,\qquad H_{tJ}=\Pi V_{\rm hop}\Pi-J\sum_{\langle x,y\rangle}P_{xy},\qquad J=\frac4U ,
+\]
+where $P_{xy}$ is the projection onto the singlet of the spins at $x$ and $y$, and zero if one of the sites is empty. $F_h$ is the lowest energy of $H_{tJ}$ with $h$ holes, and
+\[
+ X_h=E_h-E_0-h\Big(\frac U2-2d\Big),\qquad Y_h=F_h-F_0+2dh,\qquad R=J^{-1/(d+2)},\qquad a=\lim_{L\to\infty}\frac{-F_0}{JN} .
+\]
+The number $a$ depends only on $d$. The picture is that a hole in the antiferromagnet at large $U$ is surrounded by a ferromagnetic region with a size of the order $R$. There it can move freely, and the region costs the exchange energy $aJ=aR^{-d-2}$ per site.
+
+\subsection{The limit problem}
+Let $\X$ be the space $\R^d$ or the torus $\T_\ell=(\R/\ell\Z)^d$ with $\ell>0$. Let $\alpha_d=\frac{1-\gamma_d}{1+\gamma_d}$, where $\gamma_2=1-\frac2\pi$ and $\gamma_3=0.2098\ldots$ is the difference of the values of the lattice Green function of $\Z^3$ at $0$ and $(2,0,0)$. So $\alpha_2=\frac1{\pi-1}=0.4669\ldots$ and $\alpha_3=0.6531\ldots$, see \cite[Section 6]{II} and \cite[Section 5]{III}.
+
+Let $\cA_j(\X)$ be the set of all $F=(F_1,\dots,F_j)$ with $F_i\in H^1(\X;\C^2)$, orthonormal in $L^2(\X;\C^2)$, such that for almost every $x$ the vectors $F_1(x),\dots,F_j(x)$ are multiples of one vector in $\C^2$. Let $u=\abs F=(\sum_i\abs{F_i}^2)^{1/2}$ and $\Omega_F=\{x:u(x)>0\}$. For $x\in\Omega_F$ let $P_F(x)$ be the projection in $\C^2$ onto the line spanned by the vectors $F_i(x)$. We define
+\begin{equation}\label{eq:energy}
+ \cE(F)=\int_{\Omega_F}\sum_{i=1}^j\big(\abs{P_F\nabla F_i}^2+\alpha_d\abs{(1-P_F)\nabla F_i}^2\big)\dd x+a\,\abs{\Omega_F},\qquad e_j(\X)=\inf_{F\in\cA_j(\X)}\cE(F) .
+\end{equation}
+We write $e_j=e_j(\R^d)$ and $e_j^\ell=e_j(\T_\ell)$. Here $\abs{P_F\nabla F_i}^2$ is the sum over the $d$ partial derivatives, and we recall that $\nabla F_i=0$ almost everywhere on the set $\{F_i=0\}$. To see the meaning let $\Omega$ be open and let $\chi:\Omega\to\C^2$ be smooth with $\abs\chi=1$, $F_i=\chi f_i$, $\boldsymbol n=\ip\chi{\boldsymbol\sigma\chi}$, and let $\Omega=\Omega_F$ up to a set of measure zero. Then
+\[
+ \cE(F)=\sum_i\int_\Omega\big(\abs{(\nabla+iA)f_i}^2+\alpha_dW\abs{f_i}^2\big)\dd x+a\abs\Omega,\qquad A=-i\ip\chi{\nabla\chi},\quad W=\tfrac14\abs{\nabla\boldsymbol n}^2 .
+\]
+So the holes are fermions with the wave functions $f_i$ in a ferromagnetic region $\Omega$, where the direction of the spins turns. The turning acts through the Berry connection $A$ and costs the energy $\alpha_dW$. For a constant $\chi$ the infimum over $f$ is the sum of the first $j$ Dirichlet eigenvalues of $-\Delta$ in $\Omega$, plus $a\abs\Omega$.
+
+\begin{theorem}\label{thm:limit}
+Let $d=2$ or $3$ and $j\ge1$. The infimum in \eqref{eq:energy} is attained, for $\X=\R^d$ and for $\X=\T_\ell$. Let $R\to\infty$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item If $L/R\to\infty$, then $R^2X_j\to e_j$ and $R^2Y_j\to e_j$.
+\item If $L/R\to\ell\in(0,\infty)$, then $R^2X_j\to e_j^\ell$ and $R^2Y_j\to e_j^\ell$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:connected}
+Let $\X=\R^d$ or $\X=\T_\ell$, and let $F\in\cA_j(\X)$ with $\cE(F)=e_j(\X)$. Then the support of $\abs F$ is compact and connected, and it is equal to $\Omega_F$ up to a set of measure zero. For all $j,k\ge1$ we have $e_{j+k}<e_j+e_k$.
+\end{theorem}
+
+With Theorem~\ref{thm:limit}(i) this proves Conjecture 9.2 in \cite{G}. For $j=1$ the number $e_1$ was found in \cite{G}. It belongs to a ball and a constant direction, and $e_2<2e_1$ was shown there.
+
+\subsection{Holes in the Hubbard model}
+
+\begin{corollary}[Binding]\label{cor:hubbard}
+For all $j,k\ge1$ there are $g>0$ and $R_0$ such that for $R\ge R_0$ and all even $L\ge R_0R$
+\[
+ E_j+E_k-E_{j+k}-E_0\ge gR^{-2} ,
+\]
+and the same holds for the energies $F_h$ of $H_{tJ}$.
+\end{corollary}
+
+So if $U$ is large enough, depending on $j$ and $k$, then on every sufficiently large torus $j+k$ holes have a lower energy than $j$ holes and $k$ holes far from each other. The next two theorems are about the positions of the holes in the ground states.
+
+\begin{theorem}[One connected region]\label{thm:region}
+Let $j\ge1$ and $\ell>0$. Consider ground states of $H$ with $N-j$ electrons, or of $H_{tJ}$ with $j$ holes, in the limit $R\to\infty$, $L/R\to\ell$. The probability that there is a doubly occupied site goes to zero. If there is none, let $X\in(\T_\ell)^j$ be the positions of the $j$ empty sites, multiplied by $\ell/L$. If there is one, the operators $G(X)$ and $G(X)P_{xy}$ below are zero. After passing to a subsequence there is a probability measure $m$ on the set of the symmetric probability measures $p$ on $(\T_\ell)^j$, such that for all symmetric continuous functions $G$ on $(\T_\ell)^j$ and all continuous functions $g$ on $\T_\ell$
+\begin{gather}
+ \langle G(X)\rangle\longrightarrow\int\Big(\int G\dd p\Big)\dd m(p),\label{eq:holelaw}\\
+ \Big\langle G(X)\,\frac1{R^d}\sum_{\langle x,y\rangle}\tfrac12\big(g(\ell x/L)+g(\ell y/L)\big)P_{xy}\Big\rangle\longrightarrow\int\Big(\int G\dd p\Big)\Big(a\int_{\T_\ell\setminus\Sigma_p}g\dd x\Big)\dd m(p) .\label{eq:spinlaw}
+\end{gather}
+For almost every $p$ the one-point intensity measure of $p$, that is, the mean number of the $j$ points in a set, has a density $\rho_p\in L^1(\T_\ell)$ with the integral $j$, $\Sigma_p$ is the support of $\rho_p$, and there is $F\in\cA_j(\T_\ell)$ with $\cE(F)=e_j^\ell$ and $\supp\abs F=\Sigma_p$. So $\Sigma_p$ is connected, all points of $p$ lie in $\Sigma_p$, and $\rho_p>0$ almost everywhere in $\Sigma_p$.
+\end{theorem}
+
+We call $\Sigma_p$ the region of the holes. So on the scale $R$ the joint law of the positions of the holes and of the exchange energy in a ground state is an average of laws, and in each of them all holes lie in one connected region. The average is necessary, since the ground state may be invariant under translations. The formula \eqref{eq:spinlaw} is about the spins. The mean of the $P_{xy}$ over the bonds in $\Sigma_p$ goes to zero, so up to a small fraction all pairs of neighboring spins are in a triplet state there, as in a ferromagnet. Outside of $\Sigma_p$ there is no hole, and the mean of the $P_{xy}$ has the value $a$ per site. This is the largest possible value, and it belongs to the ground states of the Heisenberg antiferromagnet.
+
+The number of holes per volume $R^d$ is $jR^d/N\to c=j\ell^{-d}$. Every number $c>0$ occurs here, with arbitrarily large $j$ and $\ell$. So this is a theorem about positive densities of holes: for every density $c$ on the scale $R^{-d}$, and for every size $\ell$ of the torus for which $c\ell^d$ is an integer, the holes form one connected region if $U$ is large enough. If $c$ is smaller than a number $\rho_*$ and $\ell$ is large, then the region has approximately the volume fraction $c/\rho_*<1$. This follows from the inequality for textures in \cite{II,III}, and for small $c$ it is a part of the next theorem. So in this case we have the phase separation that was proposed in \cite{EKL}: all holes are in one connected region, where the spatially averaged singlet weight of neighboring spins vanishes, as in a ferromagnet, and the rest of the lattice is an antiferromagnet without holes, as far as the energy of the spins shows it. For $c\ge\rho_*$, or if $\ell$ is small, the region can be the whole torus, and then there is no second phase. We do not have a theorem at a fixed $U$ in the thermodynamic limit. The next theorem describes the size of the region.
+
+\begin{theorem}[The size of the region]\label{thm:size}
+There is a number $C_1$, depending only on $d$, with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item For all $j\ge1$ and $\ell\ge C_1\,j^{1/d}$ we have $e_j^\ell=e_j$, and the support of every minimizer lies in a cube of side $\frac14C_1\,j^{1/d}$. The volume of the support is $\rho_*^{-1}j$ up to an error of at most $C_1\,j^{1-1/(2d)}$, where $\rho_*$ is given by \cite[(1.1)]{V}.
+\item For every $j\ge1$ and $\zeta>0$ there are $R_0$ and $\varepsilon>0$ such that for $R\ge R_0$ and $L\ge C_1\,j^{1/d}R$ the following holds. In every state with $j$ holes and an expectation of $H_{tJ}$ of at most $F_j+\varepsilon R^{-2}$, all $j$ holes lie in one cube of side $\frac12C_1\,j^{1/d}R$, with probability at least $1-\zeta$.
+\item If also $L^d\le\varepsilon U^2R^{-2}$, then in every ground state of $H$ with $N-j$ electrons the following event has a probability of at least $1-\zeta$: there is no doubly occupied site, and all $j$ empty sites lie in one cube of side $\frac12C_1\,j^{1/d}R$.
+\end{enumerate}
+\end{theorem}
+
+The condition $L\ge C_1j^{1/d}R$ says that the density $j/N$ of the holes is at most $C_1^{-d}R^{-d}$. The volume of the cube in (ii) and (iii) is a fixed multiple of $\rho_*^{-1}jR^d$, the volume of a ferromagnetic region with the optimal density $\rho_*R^{-d}$ of holes. So at every density of holes up to a fixed multiple of $R^{-d}$, and for $H$ under the condition in (iii), all holes lie in one cube with a volume of the order $jR^d$, which is the order of the volume of the optimal region, and with a probability close to one there is no hole in the rest of the lattice. Here $j$ is arbitrary, and $U$ is large depending on $j$ and on the probability.
+
+The condition in (iii) allows $L$ up to a multiple of $U^{3/4}$ for $d=2$ and of $U^{8/15}$ for $d=3$, where the factor depends on $j$ and $\zeta$. This is much larger than $R$. On larger tori the error in our comparison of the energies of $H$ and $H_{tJ}$ is too large. There one also expects that a ground state of $H$ contains further pairs of an empty and a doubly occupied site, with a density of the order $U^{-2}$, also for $j=0$, and one would have to distinguish the holes from these fluctuations.
+
+For large $j$ the energy is $e_j=\kappa_dj+O(j^{1-1/d})$, where $\kappa_d$ is the energy per hole of a large ferromagnetic region at the optimal density of holes, and the difference is also bounded from below by a positive multiple of $j^{1-1/d}$ \cite{V}. We do not know whether the direction of the spins is constant for the minimizers with $j\ge2$. On some tori two holes at $U=\infty$ prefer a turning direction \cite{DW,Misaki}, and this is why we need the problem \eqref{eq:energy} with a texture. How large $R$ has to be depends on $j$ and $k$ in Corollary~\ref{cor:hubbard}, on $j$ and $\zeta$ in Theorem~\ref{thm:size}, and also on $\ell$ in Theorem~\ref{thm:region}. So we do not exclude that at a fixed $U$ there are several regions if the number of holes is larger than some $j_0(U)$, where $j_0(U)\to\infty$ as $U\to\infty$. For such numbers of holes, in the model $H_{tJ}$ and at low density, it is shown in \cite[Corollary 1.4]{V} that most of the holes lie in large clusters.
+
+\subsection{Related work}
+That holes in an antiferromagnet at strong coupling gather in ferromagnetic regions is an old idea \cite{EKL,Visscher}, see also \cite{EBHA,WA}. The minimization of a function of Dirichlet eigenvalues plus the volume is a well studied problem, see \cite{KL,MTV} and the references there. For the sum of the first $j$ eigenvalues of $-\Delta$ in subsets of $\R^d$ it is known that optimal sets are connected \cite{KL,MTV}, and this was the reason for the conjecture in \cite{G}. Our proof uses the same idea, that two parts which touch can be improved. We do not use the regularity theory of free boundaries. We only need the behavior of the functions at one point of the boundary where a ball touches the region from outside, and there simple arguments with subharmonic functions are sufficient, also with a turning direction.
+
+\subsection{Idea of the proof}
+\begin{enumerate}[leftmargin=1.7em]
+\item \emph{The limit problem} (Section~\ref{sec:continuum}). The function $u=\abs F$ of a minimizer satisfies $\Delta u\ge-\Lambda u$, with an additional positive term that contains the energy of the turning. It cannot vanish faster than linearly at the boundary, because it would pay to remove a small ball from $\Omega_F$. This gives compact supports and the existence of minimizers. Let $p$ be a point of the support where a ball outside of the support touches it, and let $\nu$ be the direction to the center of this ball. We show that $u$ is asymptotically $\beta\,((p-x)\cdot\nu)_+$ at $p$ with $\beta>0$, and that the directions of the vectors $F_i$ become constant. If the support has two parts $\Sigma_1$ and $\Sigma_2$ at a distance $\delta>0$, we take $p\in\Sigma_1$ and $q\in\Sigma_2$ with $\abs{p-q}=\delta$. The ball of radius $\frac\delta2$ around the midpoint touches $\Sigma_1$ at $p$ and $\Sigma_2$ at $q$, and it contains no point of the support. We translate the second part by $p-q$, and rotate its spins by an element of $SU(2)$ such that the two directions of the spins agree at the contact. This does not change the energy. In a ball of radius $r$ around $p$ the function is now close to $r$ times $(\beta x_-g,\beta'x_+g')$, which is not harmonic. If we replace it by a harmonic function, we gain $cr^d$, and the region becomes larger only by $o(r^d)$. This is a contradiction, so the support is connected.
+\item \emph{The size of the region} (Section~\ref{sec:size}). The energy of every part of the region contains a term for its surface, by the inequality for textures in \cite{II,III} without the loss of a positive term. Assume that the density of the region is low near one of its points, on some scale. Since the region is connected, it has then many disjoint parts of a low density on a smaller scale. Such parts can be cut out at a small cost, and if there are many of them with similar volumes, their holes can be collected in one cube, which has less surface. So this is not possible, and the region has a positive density near each of its points, on every scale up to its diameter. Its volume is at most a multiple of $j$, and so its diameter is at most a multiple of $j^{1/d}$.
+\item \emph{The upper bound} (Section~\ref{sec:upper}). For a smooth texture we use product states of the spins with the direction $\boldsymbol n(x/R)$. A hop of the hole moves a spin to a place where it has the wrong direction. In the trial state one spin near the hole is flipped with an amplitude of order $R^{-1}$, such that the flipped spins form a dipole that moves with the hole. The best dipole is given by a problem on $\Z^d\setminus\{0\}$, and it lowers the cost of the turning from $W$ to $\alpha_dW$.
+\item \emph{The lower bound} (Section~\ref{sec:lower}). The proofs in \cite{II,III} bound the kinetic energy from below by a bounded form with finite differences on a scale that is small compared with $R$, and they work for every constant $\alpha<\alpha_d$. For a fixed number of holes on a torus of side $\ell R$, or in a box of side $MR$, these forms converge, and a compactness argument gives the problem \eqref{eq:energy} as a lower bound. For ground states it gives also the limits of the laws of the holes and of the exchange energy. For the Hubbard model we use the transformation in \cite[Section 4]{G}, which leads from its ground states to states of the projected model with nearly the lowest energy. On larger tori the localization in \cite{V} leads to boxes. There we also use that the region is a fixed set as soon as the spins have been measured. If the drop is at two different places with positive probabilities after this measurement, both places belong to this set, and the volume is too large.
+\end{enumerate}
+
+\medskip\noindent\textbf{Conventions.} $C,c>0$ are constants that may change from line to line. In Section~\ref{sec:continuum} they depend on $d$, $j$ and $\X$. $B_r(x)$ is a ball in $\X$, $B_r=B_r(0)$. On the torus $\T_\ell$ we use only balls with radii smaller than $\frac\ell4$, and we identify them with balls in $\R^d$. We write $\alpha=\alpha_d$ in Sections~\ref{sec:continuum} and \ref{sec:upper}. Inner products are linear in the second variable. $s_-=\max(-s,0)$ and $s_+=\max(s,0)$ for real $s$.
+
+\section{The limit problem}\label{sec:continuum}
+
+\subsection{Preparations}
+We say that $G=(G_1,\dots,G_k)$ with $G_i\in H^1(\X;\C^2)$ is \emph{of rank one}, if for almost every $x$ the vectors $G_i(x)$ are multiples of one vector. So $\cA_j(\X)$ consists of the orthonormal $j$-tuples of rank one. For $G$ of rank one we use the notation $\abs G$, $\Omega_G$, $P_G$ as above, and with $\abs{\nabla G}_*=0$ outside of $\Omega_G$
+\[
+ \abs{\nabla G}_*^2=\sum_i\big(\abs{P_G\nabla G_i}^2+\alpha\abs{(1-P_G)\nabla G_i}^2\big)\ \text{ on }\Omega_G,\qquad\fq(G)=\int\abs{\nabla G}_*^2\dd x .
+\]
+We have $\alpha\abs{\nabla G}^2\le\abs{\nabla G}_*^2\le\abs{\nabla G}^2$. Let $u=\abs G$. Since $P_GG_i=G_i$, we have $u\nabla u=\sum_i\re\ip{G_i}{P_G\nabla G_i}$. So $\abs{\nabla u}^2\le\sum_i\abs{P_G\nabla G_i}^2$, and
+\begin{equation}\label{eq:radial}
+ \abs{\nabla G}_*^2=\abs{\nabla u}^2+\cT_G,\qquad\cT_G\ge0 .
+\end{equation}
+The term $\cT_G$ contains the change of the direction of the vector $(G_1,\dots,G_k)\in(\C^2)^k$. If $\varphi\ge0$ is a real function such that $\varphi G\in H^1$, then $(1-P_G)\nabla(\varphi G_i)=\varphi(1-P_G)\nabla G_i$, and
+\begin{equation}\label{eq:multiply}
+ \cT_{\varphi G}=\varphi^2\cT_G,\qquad\abs{\nabla(\varphi G)}_*^2=\abs{\nabla(\varphi u)}^2+\varphi^2\cT_G .
+\end{equation}
+
+\begin{lemma}\label{lem:gram}
+Let $G=(G_1,\dots,G_j)$ be of rank one with Gram matrix $\cG_{ik}=\ip{G_i}{G_k}$ and $\norm{\cG-1}\le\frac12$. Then $e_j(\X)\le(1+2\norm{\cG-1})\,\fq(G)+a\abs{\Omega_G}$.
+\end{lemma}
+\begin{proof}
+The functions $F_k=\sum_iG_i(\cG^{-1/2})_{ik}$ are orthonormal and of rank one, $\Omega_F\subset\Omega_G$, and $P_F=P_G$ on $\Omega_F$. Let $\mathcal K$ be the nonnegative matrix of the form $\fq$ for the $G_i$. Then $\fq(F)=\tr\cG^{-1/2}\mathcal K\cG^{-1/2}\le\norm{\cG^{-1}}\tr\mathcal K$, and $\norm{\cG^{-1}}\le1+2\norm{\cG-1}$.
+\end{proof}
+
+On $\X=\R^d$ we compare different numbers of holes. If $F\in\cA_j(\R^d)$ and $G\in\cA_k(\R^d)$ have disjoint sets $\Omega_F,\Omega_G$, then $(F_1,\dots,F_j,G_1,\dots,G_k)\in\cA_{j+k}(\R^d)$ has the energy $\cE(F)+\cE(G)$. By cutting off we may consider bounded sets, and by translations we may assume that they are disjoint. So
+\begin{equation}\label{eq:subadditive}
+ e_{j+k}\le e_j+e_k,\qquad e_j\le je_1 .
+\end{equation}
+
+\emph{Eigenvalues.} Let $F\in\cA_j(\X)$ with $\cE(F)<\infty$. Let $\cV_F$ be the set of all $G\in H^1(\X;\C^2)$ with $G=0$ almost everywhere outside of $\Omega_F$ and $P_FG=G$ almost everywhere on $\Omega_F$. This is a closed subspace of $H^1$. It is compactly embedded in $L^2$, since $\abs{\Omega_F}<\infty$. The form $\fq_F(G)=\int_{\Omega_F}(\abs{P_F\nabla G}^2+\alpha\abs{(1-P_F)\nabla G}^2)$ on $\cV_F$ has eigenvalues $\lambda_1\le\lambda_2\le\dots$, and $\fq(F)\ge\lambda_1+\dots+\lambda_j$. The eigenfunctions of the first $j$ eigenvalues form a tuple in $\cA_j(\X)$ with an energy of at most $\cE(F)$. So, if $\cE(F)=e_j(\X)$, the span of $F_1,\dots,F_j$ has a basis of such eigenfunctions. A unitary change of the basis does not change $\abs F$, $P_F$ and $\cE(F)$. So for a minimizer we assume from now on that
+\begin{equation}\label{eq:EL}
+ \fq_F(F_i,G)=\lambda_i\ip{F_i}G\qquad\text{for all }G\in\cV_F,\ i=1,\dots,j,
+\end{equation}
+where $\fq_F(\cdot,\cdot)$ is the sesquilinear form. We have $\lambda_1+\dots+\lambda_j=\fq(F)\le\cE(F)$.
+
+Existence of minimizers will be proved in Lemma~\ref{lem:existence}. For $\X=\R^d$ we also consider for this the infimum $e_j^M$ of $\cE(F)$ over the $F\in\cA_j(\R^d)$ with $F=0$ outside of the cube $[0,M]^d$, $M\ge1$, and its minimizers. For them \eqref{eq:EL} holds as well, and $e_j\le e_j^M\le e_j^1$. In the next two lemmas $F$ is a minimizer for $e_j(\X)$, or for $e_j^M$ if $\X=\R^d$, and the constants do not depend on $M$. Let $\Lambda=e_j^1$ for $\X=\R^d$ and $\Lambda=e_j^\ell$ for $\X=\T_\ell$. So $\fq(F)\le\cE(F)\le\Lambda$, and $\lambda_i\le\Lambda$ for $i\le j$.
+
+\begin{lemma}\label{lem:subharmonic}
+For every Lipschitz function $\varphi\ge0$ with compact support
+\begin{equation}\label{eq:sub}
+ \int_{\Omega_F}\varphi\,\frac{\cT_F}u\dd x\le-\int\nabla\varphi\cdot\nabla u\dd x+\Lambda\int\varphi u\dd x .
+\end{equation}
+So $\Delta u\ge-\Lambda u$ in the sense of distributions. We have $u\le C$, and $u(x)\le C\,r^{-d}\int_{B_r(x)}u$ for all $x$ and $0<r\le r_1$, where $r_1=1$ for $\X=\R^d$ and $r_1=\min(1,\frac\ell4)$ for $\X=\T_\ell$, if $u$ is changed on a set of measure zero in a suitable way.
+\end{lemma}
+\begin{proof}
+Let $\epsilon>0$. The functions $\varphi F_i/(u+\epsilon)$ belong to $\cV_F$. We insert them into \eqref{eq:EL}, take the real part and sum over $i$. Since $\sum_i\re\ip{F_i}{P_F\nabla F_i}=u\nabla u$ and $(1-P_F)F_i=0$, this gives
+\[
+ \int\Big[\varphi\frac{\abs{\nabla u}^2+\cT_F}{u+\epsilon}-\varphi\frac{u\abs{\nabla u}^2}{(u+\epsilon)^2}+\frac{u\nabla\varphi\cdot\nabla u}{u+\epsilon}\Big]\dd x=\sum_i\lambda_i\int\frac{\varphi\abs{F_i}^2}{u+\epsilon}\dd x\le\Lambda\int\varphi u\dd x .
+\]
+The terms with $\varphi\abs{\nabla u}^2$ have a nonnegative sum. We leave them out and let $\epsilon\to0$. This proves \eqref{eq:sub}. The function $u(x)e^{\Lambda^{1/2}t}$ is subharmonic in $(x,t)$, and the mean value property gives the last claim. With $r=r_1$ and $\int u^2=j$ it shows that $u\le C$.
+\end{proof}
+
+\begin{lemma}\label{lem:linear}
+There are $c_*,r_0\in(0,1)$, which depend only on $d$, $j$ and $\X$, such that for all $x_0\in\X$ and $0<r\le r_0$: if $u\le c_*r$ on $B_r(x_0)$, then $u=0$ almost everywhere on $B_{r/2}(x_0)$.
+\end{lemma}
+\begin{proof}
+This is the argument of Alt and Caffarelli \cite{AC}. Let $x_0=0$ and let $m>0$ be the supremum of $u$ on $B_r$, $m\le c_*r$. Let $w$ be the continuous radial function on $B_r$ with $w=0$ on $B_{r/2}$, $w=m$ on $\partial B_r$ and $-\Delta w=8\Lambda m$ in the shell $S=B_r\setminus\overline{B_{r/2}}$. Then $w$ is superharmonic in $S$, so $w>0$ there, and $\abs{\nabla w}\le Cm/r$ in $S$. Let $u'=\min(u,w)$ on $B_r$, $u'=u$ elsewhere, and $F'=(u'/u)F$, with $F'=0$ where $u=0$. Then $F'$ is of rank one, $F'\in H^1$, and $\abs{F'}=u'\le u$. Let
+\[
+ \tau=\int(u^2-u'^2)\dd x\le\int_{B_r}u^2\dd x\le Cr^{d+2} .
+\]
+The Gram matrix $\cG$ of $F'$ satisfies $0\le1-\cG$ and $\tr(1-\cG)=\tau$, so $\norm{\cG-1}\le\tau\le\frac12$ for small $r_0$. By \eqref{eq:multiply} $\abs{\nabla F'}_*^2\le\abs{\nabla u'}^2+\cT_F$.
+In particular $\fq(F')\le\fq(F)-\int_{B_r}(\abs{\nabla u}^2-\abs{\nabla u'}^2)\le\fq(F)+\int_S\abs{\nabla w}^2$, and since $\fq(F)\le\Lambda$, we have $\fq(F')\le2\Lambda$ for small $r_0$. The minimality of $F$ and Lemma~\ref{lem:gram}, or its proof if $F$ is a minimizer for $e_j^M$, give
+\[
+ \fq(F)+a\abs{\Omega_F}\le\fq(F')+a\abs{\Omega_{F'}}+2\tau\,\fq(F') .
+\]
+Since $\Omega_{F'}=\Omega_F\setminus B_{r/2}$, we get
+\begin{equation}\label{eq:AC1}
+ \int_{B_r}\big(\abs{\nabla u}^2-\abs{\nabla u'}^2\big)\dd x+a\,\abs{\Omega_F\cap B_{r/2}}\le4\Lambda\int_{B_r}(u^2-u'^2)\dd x .
+\end{equation}
+In $S$ let $\psi=(u-w)_+$. On $\{u>w\}\cap S$ we have $\abs{\nabla u}^2-\abs{\nabla w}^2\ge2\nabla w\cdot\nabla\psi$ and $u^2-w^2\le2m\psi$. We integrate by parts and use that $\psi=0$ on $\partial B_r$ and $\psi=u$ on $\partial B_{r/2}$,
+\[
+ \int_S\big(\abs{\nabla u}^2-\abs{\nabla u'}^2\big)\dd x\ge2\int_S\nabla w\cdot\nabla\psi\dd x\ge16\Lambda m\int_S\psi\dd x-\frac{Cm}r\int_{\partial B_{r/2}}u .
+\]
+The right side of \eqref{eq:AC1} is at most $8\Lambda m\int_S\psi+4\Lambda m^2\abs{\Omega_F\cap B_{r/2}}$, and $4\Lambda m^2\le\frac a4$ for small $r_0$. So
+\[
+ \int_{B_{r/2}}\abs{\nabla u}^2\dd x+\frac{3a}4\abs{\Omega_F\cap B_{r/2}}\le\frac{Cm}r\int_{\partial B_{r/2}}u\le\frac{Cm}r\Big(\frac1r\int_{B_{r/2}}u\dd x+\int_{B_{r/2}}\abs{\nabla u}\dd x\Big) .
+\]
+Here $\frac mr\le c_*$, $u\le c_*r$ and $2\abs{\nabla u}\le\abs{\nabla u}^2+\one_{\Omega_F}$ almost everywhere. So the right side is at most $Cc_*\int_{B_{r/2}}\abs{\nabla u}^2+Cc_*\abs{\Omega_F\cap B_{r/2}}$. If $c_*$ is small, both terms on the left side are zero.
+\end{proof}
+
+\subsection{Existence of minimizers}
+
+\begin{lemma}\label{lem:closed}
+Let $F^n=(F^n_1,\dots,F^n_j)$ be of rank one with $F^n\to F$ strongly in $L^2$ and weakly in $H^1$. Then $F$ is of rank one, and
+\[
+ \int_D\abs{\nabla F}_*^2\dd x\le\liminf\int_D\abs{\nabla F^n}_*^2\dd x,\qquad\abs{\Omega_F\cap D}\le\liminf\abs{\Omega_{F^n}\cap D}
+\]
+for every measurable set $D$. If $\int_D\abs{\nabla F^n}^2_*\to\int_D\abs{\nabla F}^2_*$, then $\nabla F^n\to\nabla F$ strongly in $L^2(D\cap\Omega_F)$. The same holds for functions on a ball instead of $\X$.
+\end{lemma}
+\begin{proof}
+It is enough to consider a subsequence that converges almost everywhere. Then $F$ is of rank one, the second bound follows from Fatou's lemma, and $P_{F^n}\to P_F$ almost everywhere on $\Omega_F$, where $\abs{F^n}>0$ for large $n$. Let $Z^n=P_{F^n}\nabla F^n+\alpha^{1/2}(1-P_{F^n})\nabla F^n$ on $\Omega_F\cap\Omega_{F^n}$ and $Z^n=0$ on $\Omega_F\setminus\Omega_{F^n}$, so $\abs{Z^n}^2=\abs{\nabla F^n}_*^2$ on $\Omega_F$. A product of functions that are bounded and converge almost everywhere, and of functions that converge weakly in $L^2$, converges weakly in $L^2$ to the product of the limits. So $Z^n\rightharpoonup Z$ in $L^2(\Omega_F)$, where $Z$ is the same expression for $F$. This proves the first bound. If the norms on $D$ converge, then $Z^n\to Z$ strongly in $L^2(D\cap\Omega_F)$. Since $\nabla F^n=Z^n+(\alpha^{-1/2}-1)(1-P_{F^n})Z^n$, the last claim follows.
+\end{proof}
+
+\begin{lemma}\label{lem:existence}
+There is $F\in\cA_j(\X)$ with $\cE(F)=e_j(\X)$. For every such $F$ the support $\Sigma$ of $\abs F$ is compact, and $\abs{\Sigma\setminus\Omega_F}=0$.
+\end{lemma}
+\begin{proof}
+First let $\X=\T_\ell$. A minimizing sequence is bounded in $H^1(\T_\ell)$. By Rellich's theorem and Lemma~\ref{lem:closed} there is a minimizer, and $\T_\ell$ is compact. Now let $\X=\R^d$. In the same way there is a minimizer for $e_j^M$, $M\ge1$. By cutting off, with Lemma~\ref{lem:gram}, and by translations we have $e_j^M\to e_j$ as $M\to\infty$.
+
+Let $F$ be a minimizer for $e_j$ or $e_j^M$, and let $\Sigma$ be the support of $u=\abs F$. If $x\in\Sigma$, then by Lemma~\ref{lem:linear} there is a point $y\in B_{r_0/2}(x)$ with $u(y)\ge\frac12c_*r_0$, where $u$ is the function in Lemma~\ref{lem:subharmonic} that satisfies the mean value inequality at every point. So the mean of $u$ over $B_{r_0/2}(y)\subset B_{r_0}(x)$ is at least a constant $c>0$, and $\int_{B_{r_0}(x)}u^2\ge c$. Since $\int u^2=j$, there are at most $C$ disjoint balls of radius $r_0$ with centers in $\Sigma$, and $\Sigma$ is covered by $n\le C$ balls $B_{2r_0}(x_i)$, $x_i\in\Sigma$. In particular $\Sigma$ is compact. We call two of these balls neighbors if $\abs{x_i-x_{i'}}<5r_0$. The unions of the balls in the connected components of this graph divide $\Sigma$ into at most $C$ parts, with distances of at least $r_0$ from each other and diameters of at most $C$. The restrictions of $F$ to these parts belong to $H^1$. We can translate every part independently of the others, as long as they do not overlap. This does not change the matrix $\ip{F_i}{F_k}$ and the energy. So we can bring all of them into the cube $[0,M_j]^d$, where $M_j$ depends only on $d$ and $j$. This shows that $e_j^M=e_j^{M_j}$ for all $M\ge M_j$, and so $e_j=e_j^{M_j}$ is attained.
+
+It remains to show that $\Sigma\setminus\Omega_F$ has measure zero for a minimizer $F$ for $e_j(\X)$. Let $x\in\Sigma$, and let $M(r)$ be the supremum of $u$ on $B_r(x)$. By Lemma~\ref{lem:linear} $M(r)>c_*r$ for $0<r\le r_0$. By Lemma~\ref{lem:subharmonic} for the points of $B_r(x)$
+\[
+ M(r)\le C\,r^{-d}\int_{B_{2r}(x)}u\dd y\le C\,r^{-d}\,\abs{\Omega_F\cap B_{2r}(x)}\,M(2r)
+\]
+for small $r$. If the density of $\Omega_F$ at $x$ were zero, then we would have $M(r)\le\frac14M(2r)$ for all small $r$, and $M(2^{-k}r)\le4^{-k}M(r)$ would be smaller than $c_*2^{-k}r$ for large $k$. So the density ratio of $\Omega_F$ cannot converge to zero at any point of $\Sigma$. By Lebesgue's differentiation theorem it does converge to zero at almost every point outside of $\Omega_F$.
+\end{proof}
+
+\subsection{Points with a ball outside of the support}
+
+The next lemma is about one nonnegative function.
+
+\begin{lemma}\label{lem:halfplane}
+Let $\nu$ be a unit vector, $\cH=\{x\in\R^d:x\cdot\nu<0\}$, $x_-=(x\cdot\nu)_-$ and $r_1>0$. Let $v\in H^1(B_{r_1})$ be a bounded function with $v\ge0$, $\Delta v\ge-C_0$ in the sense of distributions, and
+\begin{equation}\label{eq:nondeg}
+ \operatorname*{ess\,sup}_{B_r}v\ge c_0r\qquad(0<r\le r_1),
+\end{equation}
+where $C_0,c_0>0$. Assume that $v=0$ almost everywhere outside of $\cH$, or that $v=0$ almost everywhere in $B_\rho(\rho\nu)\cap B_{r_1}$ for some $\rho>0$. Then there is $\beta>0$ such that the functions $v_r(x)=r^{-1}v(rx)$ converge to $\beta x_-$ in $L^2(B_2)$ as $r\to0$.
+\end{lemma}
+\begin{proof}
+We consider first the case that $v=0$ outside of $\cH$. By scaling we may assume that $r_1=2$. We have $\Delta v_r\ge-C_0r$, and $v_r=0$ outside of $\cH$.
+
+\emph{Step 1, the slope.} For $0<r\le1$ let $\beta_r$ be the essential supremum of $v(x)/x_-$ over $x\in B_r\cap\cH$. We have $\beta_1<\infty$. In fact, let $z$ be the solution of $\Delta z=-C_0$ in $B_2\cap\cH$ with $z=0$ on the flat part of the boundary and $z=\sup v$ on the rest. The trace of $v$ on the plane $x\cdot\nu=0$ is zero, because $v\in H^1$ vanishes on one side of it. So $v\le z$ by the maximum principle, and $z\le Cx_-$ on $B_1\cap\cH$. Since $\beta_r$ is nondecreasing in $r$, the limit $\beta=\lim_{r\to0}\beta_r$ exists. As $x_-\le r$ on $B_r$, \eqref{eq:nondeg} gives $\beta_r\ge c_0$, and so $\beta>0$.
+
+\emph{Step 2, convergence.} On every fixed ball $v_r\le\beta_{Cr}x_-$ for small $r$. By the inequality for $\Delta v_r$, tested with $\varphi^2v_r$ for a cut-off function $\varphi$, the $v_r$ are bounded in $H^1(B_2)$. Let $v_0$ be a limit along a sequence, strongly in $L^2(B_2)$. Then $v_0\le\beta x_-$. For almost every $\rho'\in(0,2)$ a subsequence of the $v_r$ converges to $v_0$ in $L^1(\partial B_{\rho'})$. Let $h_r$ and $h_0$ be the harmonic functions in $B_{\rho'}\cap\cH$ with the boundary values $v_r$ and $v_0$ on $\partial B_{\rho'}\cap\cH$, and zero on the flat part. By the maximum principle $v_r\le h_r+Crx_-$. The Poisson kernel of the half ball at $x$, divided by $x_-$, is bounded for $x\in B_{\rho'/2}\cap\cH$. So $h_r\le h_0+o(1)x_-$ on $B_{\rho'/2}\cap\cH$. Assume that $v_0<\beta x_-$ on a set of positive measure in $\partial B_{\rho'}\cap\cH$. Then $\beta x_--h_0$ is a positive harmonic function in the half ball that is zero on the flat part. By the Hopf lemma $h_0\le(\beta-2\xi)x_-$ on $B_{\rho'/2}\cap\cH$ for some $\xi>0$. So $v_r\le(\beta-\xi)x_-$ there for small $r$ in the subsequence, that is, $\beta_{r\rho'/2}\le\beta-\xi$. This is a contradiction. Hence $v_0=\beta x_-$ almost everywhere in $B_2$ for every such sequence, and $v_r\to\beta x_-$ in $L^2(B_2)$ as $r\to0$.
+
+\emph{Step 3, a ball.} Now let $v=0$ in $B_\rho(\rho\nu)\cap B_{r_1}$. We use the inversion
+\[
+ \iota(x)=2\rho\nu+\frac{4\rho^2(x-2\rho\nu)}{\abs{x-2\rho\nu}^2} .
+\]
+It satisfies $\iota\circ\iota={\rm id}$ and $\iota(0)=0$, its derivative at $0$ is the reflection $S=1-2\nu\nu^T$, and it maps $B_\rho(\rho\nu)$ onto $\cH$. Let $\tilde v(x)=\big(2\rho/\abs{x-2\rho\nu}\big)^{d-2}v(\iota(x))$ in a small ball around $0$. By the formula for the Kelvin transform
+\[
+ \Delta\tilde v(x)=\Big(\frac{2\rho}{\abs{x-2\rho\nu}}\Big)^{d+2}(\Delta v)(\iota(x))\ge-C .
+\]
+So $\tilde v$ satisfies the assumptions of the first case with $-\nu$ in place of $\nu$, with other constants, and $r^{-1}\tilde v(rx)\to\beta(x\cdot\nu)_+$ in $L^2$ on every fixed ball. Since $r^{-1}\iota(ry)\to Sy$ in $C^1(B_2)$ and $v(y)=\big(2\rho/\abs{y-2\rho\nu}\big)^{d-2}\tilde v(\iota(y))$, we get $r^{-1}v(ry)\to\beta(Sy\cdot\nu)_+=\beta y_-$ in $L^2(B_2)$.
+\end{proof}
+
+\begin{lemma}\label{lem:contact}
+Let $F$ be a minimizer for $e_j(\X)$ with \eqref{eq:EL}, $u=\abs F$ and $p\in\supp u$. Let $\nu$ be a unit vector and $\rho>0$ such that the ball $B_\rho(p+\rho\nu)$ contains no point of $\supp u$. Let $\cH=\{x\cdot\nu<0\}$, $x_-=(x\cdot\nu)_-$ and $F^r(x)=r^{-1}F(p+rx)$. There is $\beta>0$ such that every sequence $r\to0$ has a subsequence along which
+\[
+ F^r\longrightarrow\beta\,x_-\,(g_1\chi_0,\dots,g_j\chi_0)\quad\text{strongly in }H^1(B_1),\qquad\abs{\{x\in B_1\cap\cH:\ F^r(x)=0\}}\longrightarrow0 ,
+\]
+with constant unit vectors $\chi_0\in\C^2$ and $g\in\C^j$.
+\end{lemma}
+\begin{proof}
+Let $v_r=\abs{F^r}$. By Lemma~\ref{lem:subharmonic} the function $u(p+\cdot)$ is bounded and $\Delta u\ge-\Lambda\sup u$. Since $p\in\supp u$, Lemma~\ref{lem:linear} gives \eqref{eq:nondeg}. So $v_r\to\beta x_-$ in $L^2(B_2)$ for some $\beta>0$ by Lemma~\ref{lem:halfplane}. For every $\kappa>0$ this limit is at least $\beta\kappa$ on the part of $B_1$ with $x_->\kappa$. So the measure of $\{v_r=0\}\cap B_1\cap\{x_->\kappa\}$ goes to zero, and this gives the second claim.
+
+\emph{The energy.} Let $\varphi$ be a smooth function with compact support in $B_2$. We use \eqref{eq:EL} with $G=\varphi F_i$, take the real part, sum over $i$ and scale. Since $\sum_i\re\ip{F_i}{P_F\nabla F_i}=\frac12\nabla u^2$, this gives
+\begin{equation}\label{eq:blowenergy}
+ \int\varphi\abs{\nabla F^r}_*^2\dd x=\frac12\int v_r^2\,\Delta\varphi\dd x+r^2\sum_i\lambda_i\int\varphi\abs{F_i^r}^2\dd x\longrightarrow\frac{\beta^2}2\int x_-^2\,\Delta\varphi\dd x=\beta^2\int_{\cH}\varphi\dd x ,
+\end{equation}
+because the function $x_-^2$ has the distributional Laplacian $2\cdot\one_\cH$. So the measures $\abs{\nabla F^r}_*^2\dd x$ converge weakly on $B_2$ to $\beta^2\one_\cH\dd x$. In particular $\int_{B_1}\abs{\nabla F^r}_*^2\to\beta^2\abs{B_1\cap\cH}$ and $\int_{B_1\setminus\cH}\abs{\nabla F^r}_*^2\to0$, because the boundaries of these sets have measure zero.
+
+\emph{The direction.} We pass to a subsequence with $F^r\to F^0$ weakly in $H^1(B_1)$ and strongly in $L^2(B_1)$. Then $\abs{F^0}=\beta x_-$, and by \eqref{eq:radial}, Lemma~\ref{lem:closed} and \eqref{eq:blowenergy}
+\[
+ \beta^2\abs{B_1\cap\cH}\le\int_{B_1}\abs{\nabla F^0}_*^2\dd x\le\liminf\int_{B_1}\abs{\nabla F^r}_*^2\dd x=\beta^2\abs{B_1\cap\cH} .
+\]
+So $\cT_{F^0}=0$ almost everywhere, and $\nabla F^r\to\nabla F^0$ strongly in $L^2(B_1\cap\cH)$, by the last part of Lemma~\ref{lem:closed}. In $B_1\setminus\cH$ we have $\nabla F^0=0$ and $\nabla F^r\to0$ in $L^2$. This is the strong convergence in $H^1(B_1)$. By \eqref{eq:radial} with $\abs{F^0}=\beta x_-$, $\cT_{F^0}=0$ means that $\sum_i\abs{P_{F^0}\nabla F^0_i}^2=\abs{\nabla\abs{F^0}}^2$ and $(1-P_{F^0})\nabla F^0_i=0$. So the function $F^0/\abs{F^0}$ has the gradient zero on the connected set $B_1\cap\cH$, and it is a constant unit vector in $(\C^2)^j$ of rank one, that is, of the form $(g_1\chi_0,\dots,g_j\chi_0)$.
+\end{proof}
+
+\subsection{The support is connected}
+
+\begin{proof}[Proof of Theorem~\ref{thm:connected}]
+Let $F$ be a minimizer for $e_j(\X)$ with \eqref{eq:EL}. By Lemma~\ref{lem:existence} its support $\Sigma$ is compact and equal to $\Omega_F$ up to a set of measure zero. We assume that $\Sigma$ is the union of two disjoint nonempty compact sets $\Sigma_1,\Sigma_2$, and we construct a tuple with a smaller energy.
+
+\emph{Step 1, the two parts.} We have $\abs{\Omega_F\cap\Sigma_1},\abs{\Omega_F\cap\Sigma_2}>0$. The form $\fq_F$ on $\cV_F$ is the direct sum of two forms for the functions with support in $\Sigma_1$ and in $\Sigma_2$. So there are orthonormal eigenfunctions $F'_1,\dots,F'_j$ for the first $j$ eigenvalues of $\fq_F$ such that each of them has its support in one of the two sets. If an eigenvalue is degenerate, their span may differ from the span of the $F_i$. But $F'=(F'_1,\dots,F'_j)$ is an element of $\cA_j(\X)$ with $\fq(F')=\fq(F)$ and $\Omega_{F'}\subset\Omega_F$. So it is also a minimizer, and $\abs{\Omega_{F'}}=\abs{\Omega_F}$. In particular $\supp\abs{F'}=\Sigma$, and both sets contain the support of at least one $F'_i$. We write $F$ for $F'$, and we number the functions such that $F^{(1)}=(F_1,\dots,F_{j_1})$ has its support in $\Sigma_1$ and $F^{(2)}=(F_{j_1+1},\dots,F_j)$ in $\Sigma_2$, $1\le j_1<j$.
+
+\emph{Step 2, the contact.} Let $\delta>0$ be the distance of $\Sigma_1$ and $\Sigma_2$, let $p\in\Sigma_1$ and $q\in\Sigma_2$ be points with this distance, and let $\nu$ be the unit vector with $q=p+\delta\nu$, along a shortest line on the torus. Let $0<\rho<\frac\delta2$, and also $\rho<\frac\ell4$ on the torus. All points of the open ball $B_\rho(p+\rho\nu)$ have distances smaller than $2\rho<\delta$ from $p$ and smaller than $\rho+(\delta-\rho)=\delta$ from $q$. So this ball contains no point of $\Sigma_2$ and no point of $\Sigma_1$. The same holds for $B_\rho(q-\rho\nu)$. So Lemma~\ref{lem:contact} holds at $p$ with $\nu$ and at $q$ with $-\nu$. Near $p$ only the functions $F^{(1)}$ are different from zero, and near $q$ only the functions $F^{(2)}$. We write $x_\pm=(x\cdot\nu)_\pm$. There are $\beta,\beta'>0$, unit vectors $\chi_0,\chi'_0\in\C^2$, $g\in\C^{j_1}$, $g'\in\C^{j-j_1}$, and a sequence $r\to0$ along which, strongly in $H^1(B_1)$,
+\[
+ r^{-1}F^{(1)}(p+rx)\to\beta\,x_-\,(g_i\chi_0)_i,\qquad r^{-1}F^{(2)}(q+rx)\to\beta'\,x_+\,(g'_i\chi_0')_i .
+\]
+Let $V$ be a unitary $2\times2$ matrix with $V\chi_0'=\chi_0$, and let
+\[
+ T(x)=\big(F^{(1)}(x),\ VF^{(2)}(x+\delta\nu)\big) .
+\]
+So the second part is translated by $-\delta\nu$, and its spins are rotated. \emph{This is the only place where we rotate the spins.} For $0\le t<1$ the sets $\Sigma_1$ and $\Sigma_2-t\delta\nu$ have a distance of at least $(1-t)\delta$. The measure of $\Omega_{F^{(1)}}\cap(\Omega_{F^{(2)}}-t\delta\nu)$ is continuous in $t$, so it is zero also for $t=1$. Therefore $T\in\cA_j(\X)$ and $\cE(T)=\cE(F)=e_j(\X)$. Let $T^r(x)=r^{-1}T(p+rx)$. Then $T^r\to T^0$ strongly in $H^1(B_1)$, where $T^0_i=t^0_i\chi_0$ with
+\[
+ t^0(x)=\big(\beta x_-g,\ \beta'x_+g'\big)\in\C^j ,
+\]
+and $\abs{\{x\in B_1:T^r(x)=0\}}\to0$. We change $T^r$ in $B_1$ in two steps.
+
+\emph{Step 3, a constant direction in $B_{1/2}$.} Let $P_0=\kb{\chi_0}$, and let $\tau$ be a smooth function with compact support in $B_1$, $0\le\tau\le1$ and $\tau=1$ on $B_{1/2}$. Let $S_i=(1-\tau(1-P_0))T^r_i$. For every $x$ the same linear map in $\C^2$ is applied to all $T_i^r(x)$, so $S=(S_i)$ is of rank one, $\Omega_S\subset\Omega_{T^r}$, and $S=T^r$ outside of a compact subset of $B_1$. Since $(1-P_0)T^0_i=0$ and $\nabla S_i=(1-\tau(1-P_0))\nabla T_i^r-\nabla\tau(1-P_0)T_i^r$, we have $S\to T^0$ strongly in $H^1(B_1)$. In $B_{1/2}$ we have $S_i=s_i\chi_0$ with $s\to t^0$ strongly in $H^1(B_{1/2};\C^j)$.
+
+\emph{Step 4, a harmonic function in $B_{1/2}$.} Let $h$ be the harmonic function in $B_{1/2}$ with values in $\C^j$ and $h=t^0$ on $\partial B_{1/2}$. Let $S'_i=S_i+(h_i-t_i^0)\chi_0$ in $B_{1/2}$ and $S'=S$ elsewhere. Then $S'\in H^1$ is of rank one, because in $B_{1/2}$ all vectors are multiples of $\chi_0$. As $r\to0$
+\[
+ \int_{B_{1/2}}\abs{\nabla S'}^2\dd x\longrightarrow\int_{B_{1/2}}\abs{\nabla h}^2\dd x=\int_{B_{1/2}}\abs{\nabla t^0}^2\dd x-g_0,\qquad g_0=\int_{B_{1/2}}\abs{\nabla(t^0-h)}^2\dd x .
+\]
+Since $t^0$ is not harmonic, $g_0>0$. In fact $\Delta t^0=(\beta g,\beta'g')$ times the surface measure of the plane $x\cdot\nu=0$. By \eqref{eq:radial} $\abs{\nabla T^0}_*^2=\abs{\nabla\abs{T^0}}^2=\abs{\nabla t^0}^2$ for $x\cdot\nu\ne0$, and by the strong convergence and Lemma~\ref{lem:closed} $\liminf\int_{B_1}\abs{\nabla T^r}_*^2\ge\int_{B_1}\abs{\nabla t^0}^2$. With $\abs{\nabla S'}_*\le\abs{\nabla S'}$ we get
+\[
+ \int_{B_1}\abs{\nabla S'}_*^2\dd x\le\int_{B_1}\abs{\nabla T^r}_*^2\dd x-g_0+o(1),\qquad\abs{\Omega_{S'}\cap B_1}\le\abs{\Omega_{T^r}\cap B_1}+o(1) .
+\]
+We go back to the original scale. Let $T'(p+x)=rS'(x/r)$ for $x\in B_r$ and $T'=T$ elsewhere. Then $T'$ is of rank one,
+\[
+ \fq(T')+a\abs{\Omega_{T'}}\le e_j(\X)-g_0r^d+o(r^d) ,
+\]
+and the Gram matrix of $T'$ differs from $1$ by at most $C\int_{B_r(p)}(\abs T^2+\abs{T'}^2)\le Cr^{d+2}$. So Lemma~\ref{lem:gram} gives $e_j(\X)\le e_j(\X)-g_0r^d+o(r^d)$. This is a contradiction, and $\Sigma$ is connected.
+
+\emph{Step 5, the strict inequality.} Let $F$ and $G$ be minimizers for $e_j$ and $e_k$ on $\R^d$. After a translation of $G$ their supports are disjoint. If $e_{j+k}=e_j+e_k$, then $(F_1,\dots,F_j,G_1,\dots,G_k)$ is a minimizer for $e_{j+k}$, and its support is not connected. So $e_{j+k}\ne e_j+e_k$, and \eqref{eq:subadditive} gives the claim.
+\end{proof}
+
+\subsection{Smooth textures}
+
+\begin{proposition}\label{prop:smooth}
+For every $\xi>0$ there are a bounded open set $O\subset\X$, a smooth map $\boldsymbol n:O\to\R^3$ with $\abs{\boldsymbol n}=1$, and functions $G_1,\dots,G_j\in C_c^\infty(O;\C^2)$ that are orthonormal in $L^2$, such that with $P=\frac12(1+\boldsymbol n\cdot\boldsymbol\sigma)$ we have $PG_i=G_i$ and
+\[
+ \sum_i\int\big(\abs{P\nabla G_i}^2+\alpha\abs{(1-P)\nabla G_i}^2\big)\dd x+a\abs O\le e_j(\X)+\xi .
+\]
+\end{proposition}
+\begin{proof}
+Let $F$ be a minimizer for $e_j(\X)$, $u=\abs F$ and $0<\epsilon<1$. By Lemmas~\ref{lem:subharmonic} and \ref{lem:existence} $u$ is bounded and has compact support. We approximate $F$ in several steps. In every step it is enough that the functions converge strongly in $H^1$ and that the energies converge, because Lemma~\ref{lem:gram} and its proof give orthonormal functions in the end.
+
+\emph{Step 1, small values.} Let $F^\epsilon=u^{-1}(u-\epsilon)_+F$. By \eqref{eq:multiply} $\abs{\nabla F^\epsilon}_*^2\le\one(u>\epsilon)\abs{\nabla F}_*^2$, and $F^\epsilon\to F$ in $H^1$ as $\epsilon\to0$. We fix $\epsilon$.
+
+\emph{Step 2, the direction as a function in $H^1$.} Let $\psi$ be the Lipschitz function with $\psi(t)=0$ for $t\le\frac\epsilon4$, $\psi(t)=1$ for $t\ge\frac\epsilon2$ and linear in between. The matrix $\psi(u)P_F=\psi(u)u^{-2}\sum_iF_iF_i^*$ belongs to $H^1$, because the $F_i$ and $u$ are bounded functions in $H^1$. So there is $\boldsymbol N\in H^1(\X;\R^3)$ with $\abs{\boldsymbol N}=\psi(u)\le1$ and $P_F=\frac12(1+\boldsymbol N\cdot\boldsymbol\sigma)$ on $\{u\ge\frac\epsilon2\}$. Let $\boldsymbol N_t$ and $u_t$ be the convolutions of $\boldsymbol N$ and $u$ with a mollifier that is supported in $B_t$.
+
+\emph{Step 3, places of concentration.} Let $e(x)=\abs{\nabla\boldsymbol N}^2+\abs{\nabla u}^2$, let $c_\epsilon>0$ be small, and
+\[
+ Z_t=\Big\{x:\ t^{2-d}\int_{B_t(x)}e(y)\dd y\ge c_\epsilon\Big\} .
+\]
+If $x\notin Z_t$ and $u_t(x)\ge\frac34\epsilon$, then by Poincar\'e's inequality $u$ is at least $\frac\epsilon2$ on most of $B_t(x)$, where $\abs{\boldsymbol N}=1$, and $\boldsymbol N$ is close to $\boldsymbol N_t(x)$ on most of $B_t(x)$. So $\abs{\boldsymbol N_t(x)}\ge\frac12$, if $c_\epsilon$ is small. By Vitali's lemma $Z_t$ is covered by balls $B_{5t}(x_l)$, $l=1,\dots,m_t$, with $x_l\in Z_t$ and disjoint balls $B_t(x_l)$. We have $m_tt^{d-2}\le c_\epsilon^{-1}\int_{D_t}e$, where $D_t$ is the union of the $B_t(x_l)$. So $\abs{D_t}\le Cm_tt^d\le C_\epsilon t^2\to0$, and therefore $\int_{D_t}e\to0$ and $m_tt^{d-2}\to0$ as $t\to0$. Let $\eta_t$ be a Lipschitz function with $0\le\eta_t\le1$, $\eta_t=0$ on the balls $B_{6t}(x_l)$, $\eta_t=1$ outside of the balls $B_{12t}(x_l)$, and $\abs{\nabla\eta_t}\le C/t$. Then $\int\abs{\nabla\eta_t}^2\le Cm_tt^{d-2}\to0$. \emph{So the places of concentration can be removed.}
+
+\emph{Step 4, the approximation.} Let $\zeta$ be a smooth function with $\zeta(s)=0$ for $s\le\frac78\epsilon$ and $\zeta(s)=1$ for $s\ge\epsilon$, let
+\[
+ O_t=\{u_t>\tfrac34\epsilon\}\setminus\bigcup_l\overline{B_{5t}(x_l)},\qquad\boldsymbol n_t=\frac{\boldsymbol N_t}{\abs{\boldsymbol N_t}},\qquad P_t=\tfrac12(1+\boldsymbol n_t\cdot\boldsymbol\sigma)\quad\text{on }O_t ,
+\]
+and $F_i^{\epsilon,t}=\eta_t\,\zeta(u_t)\,P_tF_i^\epsilon$. The set $O_t$ is open and bounded, $\boldsymbol n_t$ is smooth on it, and the support of $F^{\epsilon,t}$ is a compact subset of $O_t$. As $t\to0$, $\boldsymbol N_t\to\boldsymbol N$ and $u_t\to u$ in $H^1$, and almost everywhere along a subsequence. We have $\abs{\nabla\boldsymbol n_t}\le C\abs{\nabla\boldsymbol N_t}$ on $O_t$. The function $F^\epsilon$ is bounded and vanishes outside of $\{u>\epsilon\}$, where $\zeta'(u)=0$, $\zeta(u)=1$ and $\abs{\boldsymbol N}=1$. The gradients $\nabla u_t$ and $\nabla\boldsymbol N_t$ converge strongly in $L^2$, and here they are multiplied with functions that are bounded and converge almost everywhere. So $\nabla\zeta(u_t)F^\epsilon\to0$, $\nabla\eta_tF^\epsilon\to0$, and $\eta_t\zeta(u_t)(\nabla P_t)F^\epsilon\to(\nabla P_F)F^\epsilon$ in $L^2$, where $(\nabla P_F)F^\epsilon$ means $\nabla(\psi(u)P_F)F^\epsilon$. It follows that $F^{\epsilon,t}\to P_FF^\epsilon=F^\epsilon$ strongly in $H^1$, and the energies with $P_t$ converge to the energy of $F^\epsilon$. Moreover $\limsup\abs{O_t}\le\abs{\{u\ge\frac34\epsilon\}}\le\abs{\Omega_F}$. Finally we fix $t$, and replace $F_i^{\epsilon,t}$ by $P_t$ times a mollification on a much smaller scale. This gives functions in $C_c^\infty(O_t)$ and converges in $H^1$, because $P_t$ is smooth near the support of $F^{\epsilon,t}$.
+\end{proof}
+
+\section{The size of the region}\label{sec:size}
+
+In this section we show that the region of a minimizer is not much larger than its volume requires. Here $C,c>0$ depend only on $d$, and \emph{not on $j$ or $\ell$}. We write $\T_\infty=\R^d$ and $e_j^\infty=e_j$. Let $\kappa_d$ and $\rho_*$ be the numbers in \cite[(1.1)]{V}.
+
+\begin{proposition}\label{prop:size}
+There is $C_1$, depending only on $d$, such that for all $j\ge1$ and $C_1\,j^{1/d}\le\ell\le\infty$ we have $e_j^\ell=e_j$, and for every minimizer $F$ for $e_j^\ell$ the support of $\abs F$ lies in a cube of side $\frac14C_1\,j^{1/d}$. Moreover $\big\lvert\abs{\Omega_F}-\rho_*^{-1}j\big\rvert\le C\,j^{1-1/(2d)}$.
+\end{proposition}
+
+\subsection{Bounds that do not depend on the number of holes}
+We use the first $j$ Dirichlet eigenfunctions in a cube of side $(j/\rho_*)^{1/d}$, multiplied with a constant vector. By Weyl's law with a remainder, \cite[Lemma 6.1]{V},
+\begin{equation}\label{eq:cube}
+ e_j^\ell\le\kappa_d\,j+C\,j^{1-1/d}\qquad\text{if }\ j\le\rho_*\,\ell^d .
+\end{equation}
+
+\begin{lemma}\label{lem:unif}
+There are $c_0,c_3>0$, depending only on $d$, such that for $1\le j\le c_0\ell^d$ and every minimizer $F$ for $e_j^\ell$ with \eqref{eq:EL}, $\lambda_1\le\dots\le\lambda_j$ and $u=\abs F$
+\[
+ \lambda_j\le C,\qquad u\le C,\qquad\abs{\Omega_F\cap B_{1/2}(x)}\ge c_3\quad\text{for all }x\in\supp u .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Step 1, the largest eigenvalue.} The tuple $(F_1,\dots,F_{j-1})$ belongs to $\cA_{j-1}(\T_\ell)$, so $e_{j-1}^\ell\le e_j^\ell-\lambda_j$, with $e_0^\ell=0$. For $\ell=\infty$ we have $e_j\le e_{j-1}+e_1$, and so $\lambda_j\le e_1$. Let $\ell<\infty$, and let $\Lambda_j\le e_j^\ell$ be the supremum of $\lambda_j$ over all minimizers for $e_j^\ell$. If $c_0$ is small, then $\ell$ is large, and $\Lambda_1\le e_1^\ell\le C$. Let $2\le j\le c_0\ell^d$, and let now $F$ be a minimizer for $e_{j-1}^\ell$ and $u=\abs F$. By \eqref{eq:cube} the integral of $u^2+\abs{\nabla F}_*^2+\one_{\Omega_F}$ over $\T_\ell$ is at most $Cj$. So there is a point $x$ for which the integral over $B_2(x)$ is at most $\epsilon=Cj\ell^{-d}\le Cc_0$. Let $\varphi$ be a Lipschitz function with $\varphi=0$ on $B_1(x)$, $\varphi=1$ outside of $B_2(x)$, $0\le\varphi\le1$ and $\abs{\nabla\varphi}\le1$, and let $F'=\varphi F$. By \eqref{eq:multiply} $\fq(F')\le\fq(F)+C\epsilon$. The Gram matrix of $F'$ is $1-T$ with $T\ge0$ and $\tr T\le\epsilon$, so for $\epsilon\le\frac12$ its inverse is at most $1+2T$. Let $\mathcal K'$ be the matrix of the form $\fq$ for the functions $F'_i$. Its norm is the largest value of $\fq(\varphi f)$ for $f$ in the span of the $F_i$ with $\norm f=1$. Since $\abs f\le u$ at every point, this is at most $2\fq(f)+2\int\abs{\nabla\varphi}^2u^2\le2\Lambda_{j-1}+C$. We orthonormalize $F'$ and add the lowest Dirichlet eigenfunction of $B_1(x)$, multiplied with a constant vector. As in the proof of Lemma~\ref{lem:gram} this gives
+\[
+ e_j^\ell\le\tr\mathcal K'(1+2T)+a\abs{\Omega_F}+C\le e_{j-1}^\ell+C+2\epsilon\,(2\Lambda_{j-1}+C) .
+\]
+If $c_0$ is small, then $4\epsilon\le\frac12$, and $\Lambda_j\le C+\frac12\Lambda_{j-1}$. So $\Lambda_j\le2C$ for all $j\le c_0\ell^d$. From now on $\lambda_j\le\Lambda$, where $\Lambda$ depends only on $d$.
+
+\emph{Step 2, $u\le C$.} Let $\mathcal S$ be the span of $F_1,\dots,F_j$, and let $\mathsf H$ be the linear map on $\mathcal S$ with $\mathsf HF_i=\lambda_iF_i$. For $f\in\mathcal S$ we have $\fq_F(f,G)=\ip{\mathsf Hf}G$ for all $G\in\cV_F$. As in the proof of Lemma~\ref{lem:subharmonic}, with $G=\varphi f/(\abs f+\epsilon)$, this gives $\Delta\abs f\ge-\abs{\mathsf Hf}$. We use it for $\mathsf H^kf$, $k\ge0$. Since $\abs{\mathsf H^kf}\le\Lambda^k\norm f\,u$, the sum
+\[
+ \Psi(x,t)=\sum_{k\ge0}\frac{t^{2k}}{(2k)!}\,\abs{\mathsf H^kf(x)}
+\]
+converges, and it satisfies
+\[
+ (\Delta_x+\partial_t^2)\Psi\ge-\sum_{k\ge0}\frac{t^{2k}}{(2k)!}\abs{\mathsf H^{k+1}f}+\sum_{k\ge1}\frac{t^{2k-2}}{(2k-2)!}\abs{\mathsf H^kf}=0 .
+\]
+By the mean value property in the unit ball of $\R^{d+1}$ around $(x,0)$, the number $\abs{f(x)}$ is at most a constant times the largest norm $\norm{\Psi(\cdot,t)}_{L^2}$ with $\abs t\le1$, for almost every $x$. This norm is at most $\sum_k\frac{\Lambda^k}{(2k)!}\norm f\le C\norm f$. We use this for a countable dense set of $f\in\mathcal S$, and so it holds for all $f\in\mathcal S$ outside of one set of measure zero. The vectors $F_i(x)$ are multiples of one vector, so for almost every $x$ there is $f\in\mathcal S$ with $\norm f=1$ and $\abs{f(x)}=u(x)$. Hence $u\le C$.
+
+\emph{Step 3, the constants in Lemma~\ref{lem:linear}.} In the proof of this lemma $j$ enters only through $\Lambda$ in Lemma~\ref{lem:subharmonic} and through the term $2\tau\,\fq(F')$. By Step 1 we have $\Delta u\ge-\Lambda u$ with a constant that depends only on $d$. As in Step 1 we can replace $2\tau\,\fq(F')$ by $2\tau\norm{\mathcal K'}$, where now $F'=\varphi F$ with $\varphi=u'/u$, and $\norm{\mathcal K'}$ is the largest value of $\fq(\varphi f)\le2\fq(f)+2\int_{B_r}\abs{\nabla\varphi}^2u^2$ for $f\in\mathcal S$, $\norm f=1$. On $\{w<u\}$ we have $u\abs{\nabla\varphi}\le\abs{\nabla w}+\abs{\nabla u}$, and $\abs{\nabla w}\le Cm/r\le C$. From $\Delta u\ge-\Lambda u$ and $u\le C$ it follows that $\int_{B_r}\abs{\nabla u}^2\le C\int_{B_{2r}}(r^{-2}+\Lambda)u^2\le C$. So $\norm{\mathcal K'}\le C$. We define $w$ with $-\Delta w=C'm$ in $S$ with a constant $C'$ in place of $8\Lambda$. For $C'r_0^2\le1$ the constant $C$ in the bound for $\abs{\nabla w}$ does not depend on $C'$, and so the same is true for the bound for $\norm{\mathcal K'}$. So we can choose $C'$ first and then $r_0$ and $c_*$, and the rest of the proof is the same. So Lemma~\ref{lem:linear} holds with constants $c_*$ and $r_0\le\frac12$ that depend only on $d$. If $x\in\supp u$, there is $y\in B_{r_0/2}(x)$ with $u(y)\ge\frac12c_*r_0$, and the mean of $u$ over $B_{r_0/2}(y)\subset B_{r_0}(x)$ is at least $c$. Since $u\le C$, this proves the last claim.
+\end{proof}
+
+\subsection{The energy of the surface}
+
+\begin{lemma}\label{lem:surface}
+Let $O\subset\R^d$ be open with finite volume, let $\boldsymbol n:O\to\R^3$ be smooth with $\abs{\boldsymbol n}=1$, $P=\frac12(1+\boldsymbol n\cdot\boldsymbol\sigma)$ on $O$ and $P=0$ outside, and let $0\le\Gamma\le P$ be an operator of finite rank with a range in $C_c^\infty(O;\C^2)$. Let $\Gamma=\sum_l\nu_l\kb{G_l}$ with orthonormal $G_l$, and
+\[
+ \fq(\Gamma)=\sum_l\nu_l\int\big(\abs{P\nabla G_l}^2+\alpha_d\abs{(1-P)\nabla G_l}^2\big)\dd x .
+\]
+Then for every $\mu>0$, with the number $L_{1,d}$ in \cite[(1.7)]{V},
+\begin{gather}
+ \fq(\Gamma)\ge\mu\Tr\Gamma-L_{1,d}\,\mu^{1+d/2}\abs O,\label{eq:contweak}\\
+ \fq(\Gamma)+a\abs O\ge\kappa_d\Tr\Gamma+c\,\min\big(\abs O,\abs O^{1-1/d}\big) .\label{eq:contsurf}
+\end{gather}
+\end{lemma}
+\begin{proof}
+Both sides are affine in $\Gamma$, and $\Gamma$ is a convex combination of projections with the same properties. So let $\Gamma$ be a projection. We have $\alpha_d\ge1-\theta$ with $\theta=0.534$ for $d=2$ and $\theta=0.347$ for $d=3$. So $\fq(\Gamma)$ is at least the form $\cQ_\theta(\Gamma)$ of \cite[Section 2]{II} and \cite[Section 2]{III} for $q(p)=p$, by the identity \cite[Lemma 2.2]{III} and the corresponding one in \cite{II}, whose proofs only use that $P$ is smooth near the supports of the functions. By scaling, \cite[Theorem 2.3 and Proposition 3.2]{II} and \cite[Theorem 2.3 and Proposition 3.2]{III} give for $\boldsymbol m=\one_O\boldsymbol n$
+\[
+ \cQ_\theta(\Gamma)-\mu\Tr\Gamma+L_{1,d}\,\mu^{1+d/2}\abs O\ge c_\mu\int\min(\abs K^2,1)\,\abs{\hat{\boldsymbol m}(K)}^2\dd K ,\qquad c_\mu>0 .
+\]
+This proves \eqref{eq:contweak}. Now let $\mu=\kappa_d$. Then $L_{1,d}\,\mu^{1+d/2}=a$ by \cite[(1.8)]{V}. For $z\in\R^d$ let $V(z)=\abs{\{x\in O:\ x+z\notin O\}}$, and let $\bar V$ be the mean of $V(z)$ over $z\in[-1,1]^d$. The mean of $1-\cos(K\cdot z)$ over these $z$ is at most $C\min(\abs K^2,1)$, and with the normalization of $\dd K$ in \cite{II,III}
+\[
+ \int(1-\cos(K\cdot z))\abs{\hat{\boldsymbol m}(K)}^2\dd K=\tfrac12\int\abs{\boldsymbol m(x+z)-\boldsymbol m(x)}^2\dd x\ge V(z) .
+\]
+So the right side above is at least $c\bar V$. It remains to estimate $\bar V$ from below, as in \cite[Lemma 2.1]{V}. We have $V(z+z')\le V(z)+V(z')$, and so $V(mz)\le mV(z)$ for integers $m\ge1$. Let $m$ be the smallest integer with $(2m)^d\ge2\abs O$. The integral of $\abs{O\cap(O-z)}$ over all $z$ is $\abs O^2$. So the mean of $V$ over $[-m,m]^d$ is at least $\abs O-(2m)^{-d}\abs O^2\ge\frac12\abs O$, and $\bar V\ge\frac1{2m}\abs O\ge c\min(\abs O,\abs O^{1-1/d})$.
+\end{proof}
+
+We use the lemma for parts of a minimizer $F$ for $e_j^\ell$. Let $\Omega=\Omega_F$ and $\Gamma=\sum_i\kb{F_i}$. Let $\varphi$ be a smooth function with $0\le\varphi\le1$ and with support in a ball of radius at most $\frac\ell4$, and $\Omega_\varphi=\Omega\cap\{\varphi\ne0\}$. Then
+\begin{equation}\label{eq:partsurf}
+ \fq(\varphi\Gamma\varphi)+a\abs{\Omega_\varphi}\ge\kappa_d\Tr\varphi\Gamma\varphi+c\,\min\big(\abs{\Omega_\varphi},\abs{\Omega_\varphi}^{1-1/d}\big) .
+\end{equation}
+In fact, there are smooth functions $h_k$ on $[0,1]$ with $h_k(t)=0$ for $t\le\frac1k$, $0\le h_k(t)\le t$, $\abs{h_k'}\le C$, and $h_k(t)\to t$, $h_k'(t)\to1$ for every $t>0$. The functions $\varphi_k=h_k(\varphi)$ have a compact support in $\{\varphi\ne0\}$, and $\varphi_kG\to\varphi G$ in $H^1$ for every $G\in H^1$. The proof of Proposition~\ref{prop:smooth} gives open sets $O^i$, smooth directions on $O^i$ and tuples $G^i$ in $C_c^\infty(O^i;\C^2)$ of the form in Lemma~\ref{lem:surface}, such that $G^i\to F$ in $H^1$, the energies converge, and the measure of the symmetric difference of $O^i$ and $\Omega$ goes to zero. We use \eqref{eq:contsurf} for $\varphi_k\big(\sum_l\kb{G^i_l}\big)\varphi_k$ and $O^i\cap\{\varphi\ne0\}$, and let first $i\to\infty$ and then $k\to\infty$.
+
+\subsection{Pieces of the region}
+We cut some pieces out of the region of a minimizer and collect their holes in one cube.
+
+\begin{lemma}\label{lem:pieces}
+Let $F$ be a minimizer for $e_j^\ell$ with $j\le c_0\ell^d$ as in Lemma~\ref{lem:unif}, and $\Omega=\Omega_F$. Let $B_{t_i+1}(y_i)$, $i=1,\dots,K$, be disjoint balls with radii of at most $\frac\ell4$, and
+\[
+ m_i=\abs{\Omega\cap B_{t_i}(y_i)},\qquad m_i'=\abs{\Omega\cap B_{t_i+1}(y_i)}-m_i,\qquad m=\sum_i(m_i+m_i') .
+\]
+Assume that $m_i\ge c_3$, where $c_3$ is the constant in Lemma~\ref{lem:unif}. There is $C_3$ such that, if a cube of side $C_3(1+m)^{1/d}$ contains no point of $\supp\abs F$, then
+\[
+ \sum_im_i^{1-1/d}\le C\sum_im_i'+C\,(1+m)^{1-1/d} .
+\]
+\end{lemma}
+\begin{proof}
+Let $\varphi_i$, $i\ge1$, be smooth functions with $0\le\varphi_i\le1$, $\varphi_i=1$ on $B_{t_i}(y_i)$, $\varphi_i=0$ outside of $B_{t_i+1}(y_i)$, such that $\varphi_i$ and $(1-\varphi_i^2)^{1/2}$ have gradients of at most $C$, and let $\varphi_0=(1-\sum_{i\ge1}\varphi_i^2)^{1/2}$. For $\Gamma=\sum_i\kb{F_i}$ and $\Gamma_i=\varphi_i\Gamma\varphi_i$ we have $\sum_{i\ge0}\Tr\Gamma_i=j$. Since $u\le C$, and since the gradients are zero outside of the sets $B_{t_i+1}(y_i)\setminus B_{t_i}(y_i)$,
+\[
+ \sum_{i\ge0}\big(\fq(\Gamma_i)+a\abs{\Omega\cap\{\varphi_i\ne0\}}\big)\le\fq(\Gamma)+\int\sum_{i\ge0}\abs{\nabla\varphi_i}^2u^2\dd x+a\abs\Omega+a\sum_{i\ge1}m_i'\le e_j^\ell+C\sum_{i\ge1}m_i' .
+\]
+Let $n=\sum_{i\ge1}\Tr\Gamma_i\le Cm$. For $i\ge1$ we use \eqref{eq:partsurf}. This gives
+\begin{equation}\label{eq:cutout}
+ \fq(\Gamma_0)+a\abs{\Omega\cap\{\varphi_0\ne0\}}+\kappa_d\,n+c\sum_{i\ge1}m_i^{1-1/d}\le e_j^\ell+C\sum_{i\ge1}m_i' .
+\end{equation}
+Let $n'$ be the smallest integer with $n'\ge n$. We take the first $n'$ Dirichlet eigenfunctions in the free cube of volume $n'/\rho_*$, multiplied with a constant vector, and let $\Gamma_{\rm new}$ be $n/n'$ times the projection onto their span. By Weyl's law as in \eqref{eq:cube} its energy, with the volume of this cube, is at most $\kappa_dn'+Cn'^{1-1/d}\le\kappa_dn+C(1+m)^{1-1/d}$. The operator $\Gamma_0+\Gamma_{\rm new}$ has the trace $j$, and it is at most the projection onto the functions with the directions $P_F$ in $\Omega\cap\{\varphi_0\ne0\}$ and the constant direction in the cube. The first $j$ eigenfunctions of the form $\fq$ for these functions are an element of $\cA_j(\T_\ell)$, and so
+\[
+ e_j^\ell\le\fq(\Gamma_0)+a\abs{\Omega\cap\{\varphi_0\ne0\}}+\kappa_dn+C(1+m)^{1-1/d} .
+\]
+Together with \eqref{eq:cutout} this proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:density}
+There are $\delta_0>0$ and $C_4$ such that for $C_4\,j\le\ell^d$, for every minimizer $F$ for $e_j^\ell$ with the region $\Omega=\Omega_F$ and the support $\Sigma=\supp\abs F$, and for all $x\in\Sigma$
+\[
+ \abs{\Omega\cap B_r(x)}\ge\delta_0\,r^d\qquad\text{if }\ 1\le r<\tfrac12\operatorname{diam}\Sigma\ \text{ and }\ r\le\tfrac\ell8 .
+\]
+\end{lemma}
+\begin{proof}
+We write $m(x,r)=\abs{\Omega\cap B_r(x)}$. Let $C_4\ge1/c_0$. By Lemma~\ref{lem:unif} $m(x,1)\ge c_3$ for $x\in\Sigma$. If $r<\frac12\operatorname{diam}\Sigma$, then $\Sigma$ is not contained in $\overline{B_r(x)}$. Since $\Sigma$ is connected, by Theorem~\ref{thm:connected}, there is for every $t\in(0,r)$ a point of $\Sigma$ at the distance $t$ from $x$. We call $(x,r)$ \emph{admissible} if $x\in\Sigma$ and $r$ is as in the lemma. We choose two large numbers $\epsilon^{-1}$ and $K$ that depend only on $d$, then a small $\delta_1$, and then a small $\delta_0$. Assume that $m(x,r)<\delta_0r^d$ for some admissible pairs $(x,r)$. We choose one of these pairs such that $r$ is at most twice the infimum of the $r$ in all of them. So
+\begin{equation}\label{eq:hyp}
+ m(y,t)\ge\delta_0\,t^d\qquad\text{for all }y\in\Sigma,\ 1\le t<\tfrac r2 .
+\end{equation}
+
+\emph{Step 1, many balls with a low density.} There are at least $cr$ disjoint balls of radius $1$ in $B_r(x)$ with centers in $\Sigma$, if $r\ge2$, so $m(x,r)\ge cr$. Therefore
+\begin{equation}\label{eq:rlarge}
+ r^{d-1}\ge c/\delta_0 .
+\end{equation}
+For $r<2$ this follows from $m(x,r)\ge c_3$. Let $\theta$ be given by $\theta^{d-1}=16\,\delta_0/\delta_1$, and $s=\theta r$. If $\delta_0$ is small, then $\theta\le\frac18$. By \eqref{eq:rlarge} $s^{d-1}\ge c/\delta_1$, so $s$ is as large as we like if $\delta_1$ is small. Let $k$ be the largest integer with $4k\theta\le1$, so $k\ge\frac1{8\theta}$. For $i=1,\dots,k$ let $y_i\in\Sigma$ be a point at the distance $(4i-2)s$ from $x$. The balls $B_s(y_i)$ are disjoint and contained in $B_r(x)$. So for at least $\frac k2$ of the $i$
+\begin{equation}\label{eq:lowballs}
+ m(y_i,s)\le\frac2k\,m(x,r)\le16\,\theta\,\delta_0\,r^d=\delta_1s^d .
+\end{equation}
+
+\emph{Step 2, good radii.} For each of these $i$ there is $t_i\in[\frac s2,s-1]$ with
+\begin{equation}\label{eq:goodradius}
+ m(y_i,t_i+1)-m(y_i,t_i)\le\epsilon\,m(y_i,t_i)^{1-1/d} .
+\end{equation}
+Otherwise $m(y_i,t+1)^{1/d}\ge m(y_i,t)^{1/d}+c\epsilon$ for all $t\in[\frac s2,s-1]$, because $m(y_i,t)\ge c_3$. So $m(y_i,s)^{1/d}\ge c\epsilon(\frac s2-2)$, which contradicts \eqref{eq:lowballs} if $\delta_1$ is small, depending on $\epsilon$.
+
+\emph{Step 3, a contradiction.} By \eqref{eq:hyp} and \eqref{eq:lowballs} the numbers $m_i=m(y_i,t_i)$ satisfy $2^{-d}\delta_0s^d\le m_i\le\delta_1s^d$. So they lie in at most $C\log(\delta_1/\delta_0)+C$ intervals of the form $[W,2W)$. The number of the $i$ is at least $\frac k2\ge c(\delta_1/\delta_0)^{1/(d-1)}$. If $\delta_0$ is small, depending on $\delta_1$ and $K$, then there are $K$ of the $i$ with $m_i$ in the same interval $[W,2W)$, and $2W\ge c_3$. We want to use Lemma~\ref{lem:pieces} for these $K$ balls. The number $m$ there is at most $K\delta_1s^d$. If $\delta_1$ is small, depending on $K$, then a cube of side $C_3(1+m)^{1/d}$ is contained in a ball of radius $\frac s4$. We show that there is a ball of radius $\frac s4$ that contains no point of $\Sigma$. For $\ell=\infty$ this is clear, because $\Sigma$ is compact. Let $\ell<\infty$. There are at least $c(\ell/s)^d$ disjoint balls of radius $s$ in $\T_\ell$. If the ball of radius $\frac s4$ with the same center always contained a point $z$ of $\Sigma$, then $B_{s/2}(z)$ would be contained in the ball of radius $s$, and by \eqref{eq:hyp} $\abs\Omega\ge c\,(\ell/s)^d\,\delta_0(\frac s2)^d\ge c\,\delta_0\ell^d$. But $a\abs\Omega\le e_j^\ell\le Cj\le CC_4^{-1}\ell^d$, and this is a contradiction if $C_4$ is large, depending on $\delta_0$. So Lemma~\ref{lem:pieces} can be used. With \eqref{eq:goodradius} it gives
+\[
+ K\,W^{1-1/d}\le\sum_im_i^{1-1/d}\le C\sum_im_i'+C\,(1+m)^{1-1/d}\le C\epsilon\,K\,W^{1-1/d}+C\,(KW)^{1-1/d} .
+\]
+If $\epsilon$ is small and $K$ is large, both depending only on $d$, this is not possible.
+\end{proof}
+
+\subsection{Proof of Proposition \ref{prop:size}}
+Let $\ell\ge C_1\,j^{1/d}$ with $C_1^d\ge C_4$. Let $F$ be a minimizer for $e_j^\ell$, $\Omega=\Omega_F$ and $\Sigma=\supp\abs F$. By \eqref{eq:cube} $a\abs\Omega\le e_j^\ell\le Cj$. So Lemma~\ref{lem:density} gives a constant $C_2\ge1$ such that $r\le C_2\,j^{1/d}$ for all $r$ with $1\le r<\frac12\operatorname{diam}\Sigma$ and $r\le\frac\ell8$. If $C_1>8C_2$, this means that $\operatorname{diam}\Sigma\le2C_2\,j^{1/d}$. Let $C_1\ge16C_2$. So $\Sigma$ lies in a cube of side $4C_2\,j^{1/d}\le\frac14C_1\,j^{1/d}$, which is at most $\frac\ell4$.
+
+For $\ell=\infty$ this shows that a minimizer for $e_j$ can be regarded as an element of $\cA_j(\T_\ell)$ for all $\ell\ge C_1j^{1/d}$, and so $e_j^\ell\le e_j$. For $\ell<\infty$ it shows that a minimizer for $e_j^\ell$ can be regarded as an element of $\cA_j(\R^d)$, and so $e_j\le e_j^\ell$. This proves the first part.
+
+For the volume let $F$ be a minimizer for $e_j$. By \eqref{eq:contweak} and by approximation as for \eqref{eq:partsurf}, $\cE(F)\ge\mu j-L_{1,d}\,\mu^{1+d/2}\abs\Omega+a\abs\Omega$ for every $\mu>0$. The maximum over $\mu$ gives $\cE(F)\ge K_d\,j^{1+2/d}\abs\Omega^{-2/d}+a\abs\Omega$ with the number $K_d$ in \cite[(1.1)]{V}. With $v=\rho_*\abs\Omega/j$ the right side is $j$ times $K_d\,\rho_*^{2/d}v^{-2/d}+\frac a{\rho_*}v$. This is a convex function with the minimum $\kappa_d$ at $v=1$ and a positive second derivative there. By \eqref{eq:cube} its value is at most $\kappa_d+C\,j^{-1/d}$, so $\abs{v-1}\le C\,j^{-1/(2d)}$. \qed
+
+\subsection{Almost minimizers}
+In this subsection the constants may depend on $j$.
+
+\begin{lemma}\label{lem:almost}
+Let $F^i\in\cA_j(\R^d)$ be a sequence with $\cE(F^i)\to e_j$. After translations a subsequence converges strongly in $L^2$ to a minimizer $F$ for $e_j$, and the measure of the symmetric difference of $\Omega_{F^i}$ and $\Omega_F$ goes to zero.
+\end{lemma}
+\begin{proof}
+\emph{Step 1, one cube.} We show: for every $\xi>0$ there is $m$ such that for all large $i$ there is a cube $Q$ of side $m$ with $\abs{\Omega_{F^i}\setminus Q}\le\xi$. Let $F=F^i$, $\Omega=\Omega_F$ and $\cE(F)=e_j+\epsilon$. Let $m\ge4$. We cover $\R^d$ by the cubes $Q$ of side $m$ with centers in a translate of $(m-1)\Z^d$, and take functions $\eta_Q\ge0$ with support in $Q$, $\sum_Q\eta_Q^2=1$ and $\abs{\nabla\eta_Q}\le C$. Let $E$ be the set of the points that lie in more than one of the cubes. We choose the translation such that the integral of $\abs F^2+\one_\Omega$ over $E$ is at most $C/m$. The function $f(x_1,\dots,x_j)=(j!)^{-1/2}\det(F_i(x_k))$ has values in $(\C^2)^{\otimes j}$, it is antisymmetric, $\norm f=1$, and
+\[
+ \fq(F)=\sum_{k=1}^j\int\big(\abs{P_F(x_k)\nabla_kf}^2+\alpha\abs{(1-P_F(x_k))\nabla_kf}^2\big)\dd x_1\cdots\dd x_j .
+\]
+For a map $\tau$ from $\{1,\dots,j\}$ to the cubes let $f_\tau=f\prod_k\eta_{\tau(k)}(x_k)$. Then $\sum_\tau\norm{f_\tau}^2=1$, and the sum of the energies of the $f_\tau$ is $\fq(F)$ plus the integral of $\sum_k\sum_Q\abs{\nabla\eta_Q(x_k)}^2\abs f^2$, which is at most $C/m$. Let $n_Q$ be the number of the $k$ with $\tau(k)=Q$. The function $f_\tau$ is antisymmetric in the variables that belong to the same cube. For $n_Q\ge1$ the energy of these variables is at least $\norm{f_\tau}^2$ times the sum of the first $n_Q$ eigenvalues of $\fq_F$ for functions in $\cV_F$ that vanish outside of $Q$. This sum is at least $e_{n_Q}-a\abs{\Omega\cap Q}$. The volumes $\abs{\Omega\cap Q}$ of all cubes add up to at most $\abs\Omega+C/m$. So
+\[
+ e_j+\epsilon+\frac Cm\ge\sum_\tau\norm{f_\tau}^2\Big[\sum_{Q:\,n_Q\ge1}e_{n_Q}+a\,\Big|\Omega\setminus\bigcup_{n_Q\ge1}Q\Big|\,\Big] .
+\]
+\emph{Here it is important that the set $\Omega$ is the same for all $\tau$.} By Theorem~\ref{thm:connected} there is $g>0$, depending on $j$, such that the sum of the $e_{n_Q}$ is at least $e_j+g$ if the $\tau(k)$ are not all equal. So the weight of these $\tau$ is at most $g^{-1}(\epsilon+C/m)$. If $\epsilon$ is small and $m$ is large, this is at most $\frac12$. The other $\tau$ are the constant maps, with values $Q$ and weights $w_Q$, and $\sum_Qw_Q\,a\abs{\Omega\setminus Q}\le\epsilon+C/m$. Therefore $a\abs{\Omega\setminus Q}\le2(\epsilon+C/m)$ for one of the cubes. This proves the claim.
+
+\emph{Step 2, convergence.} By the inequality of Gagliardo and Nirenberg the norm of $u=\abs{F^i}$ in $L^{2+4/d}$ is bounded, and with H\"older's inequality
+\begin{equation}\label{eq:GN}
+ \int_A\abs{F^i}^2\dd x\le C\,\abs A^{2/(d+2)}
+\end{equation}
+for all measurable sets $A$. So the cubes in Step 1 contain nearly the whole mass $j$ of $\abs{F^i}^2$ if $\xi$ is small, and two such cubes for different $\xi$ intersect. Hence after a translation of $F^i$ the functions $\abs{F^i}^2$ are tight, and a subsequence converges strongly in $L^2$ and weakly in $H^1$ to some $F$. By Lemma~\ref{lem:closed} $F\in\cA_j(\R^d)$, and $\cE(F)\le e_j$. So $F$ is a minimizer, and $\abs{\Omega_{F^i}}\to\abs{\Omega_F}$. For a further subsequence almost every point of $\Omega_F$ belongs to $\Omega_{F^i}$ for large $i$. This gives the last claim.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{The best dipole}
+For a real function $q$ on $\Z^d\setminus\{0\}$ with finite support let $\mathcal D(q)$ be the sum of $\abs{q(z)-q(z')}^2$ over the bonds $\langle z,z'\rangle$ with $z,z'\ne0$. Let $\boldsymbol e_1,\dots,\boldsymbol e_d$ be the coordinate vectors.
+
+\begin{lemma}\label{lem:dipole}
+For every $\xi>0$ there is a function $q$ with finite support on $\Z^d\setminus\{0\}$ that is odd in the first coordinate and even in the others, such that with $v=q(-\boldsymbol e_1)-q(\boldsymbol e_1)$
+\[
+ (1-v)^2+\mathcal D(q)\le\alpha_d+\xi .
+\]
+\end{lemma}
+\begin{proof}
+We use \cite[Lemma 6.1]{II} for $d=3$ and \cite[Lemma 5.1]{III} for $d=2$, where it is shown that $\mathcal D(q)\ge\kappa_0v^2$ with $\kappa_0=\frac{1-\gamma_d}{2\gamma_d}$. There is a function $\varphi$ on $\Z^d$ with $-\Delta\varphi=\delta_{-\boldsymbol e_1}-\delta_{\boldsymbol e_1}$ that is odd in the first and even in the other coordinates, with $\varphi(-\boldsymbol e_1)=\gamma_d=-\varphi(\boldsymbol e_1)$, $\abs{\varphi(z)}\le C\abs z^{1-d}$ and energy $2\gamma_d$ on all bonds. Since $\varphi=0$ at $0$ and at $\pm \boldsymbol e_a$ for $a\ge2$, the bonds at $0$ contribute $2\gamma_d^2$. So $\mathcal D(\varphi)=2\gamma_d(1-\gamma_d)=\kappa_0(\varphi(-\boldsymbol e_1)-\varphi(\boldsymbol e_1))^2$. We cut $\varphi$ off at distances between $b$ and $2b$. This changes $\mathcal D$ by at most $Cb^{-d/2}$. Then we multiply with a constant such that $v=\frac1{1+\kappa_0}$. For $\varphi$ itself this gives $(1-v)^2+\kappa_0v^2=\frac{\kappa_0}{1+\kappa_0}=\frac{1-\gamma_d}{1+\gamma_d}=\alpha_d$.
+\end{proof}
+
+\subsection{Trial states}
+
+\begin{proposition}\label{prop:trial}
+Let $O$, $\boldsymbol n$, $P$ and $G_1,\dots,G_j$ be as in Proposition~\ref{prop:smooth}, that is, $O$ is open and bounded, $\boldsymbol n$ is smooth on $O$, and the $G_i\in C_c^\infty(O;\C^2)$ are orthonormal with $PG_i=G_i$. Let $R\to\infty$, and $L/R\to\infty$ if $\X=\R^d$, or $L/R\to\ell$ if $\X=\T_\ell$. Then
+\[
+ \limsup R^2Y_j\le\sum_i\int\big(\abs{P\nabla G_i}^2+\alpha\abs{(1-P)\nabla G_i}^2\big)\dd x+a\abs O .
+\]
+\end{proposition}
+\begin{proof}
+In the case $\X=\T_\ell$ we scale the functions with the length $L/\ell$ in place of $R$, such that they become functions on $\Lambda$. The quotient of the two lengths goes to $1$, and we still write $R$. There is a finite union $O_1\subset O$ of closed cubes of a cubic grid with a small side that contains the supports of all $G_i$ in its interior. Let $\Omega_R=RO_1\cap\Z^d$, which we regard as a subset of the torus. For $y\in\Omega_R$ let $\chi_y\in\C^2$ be a unit vector such that the complex conjugate vector $\bar\chi_y$ lies in the range of $P(y/R)$. The phases are arbitrary. A smooth choice may not exist on all of $O$, but it exists near every point. For a direction $a$ let $\chi_{y,a}=(1-\kb{\chi_y})\,\partial_a\chi$, where $\chi$ is a smooth choice near $y/R$ with the value $\chi_y$ at $y/R$. This does not depend on the choice, because a derivative of the phase gives a multiple of $\chi_y$. Let $\tau_y^a$ be the operator on the spin at $y$ with $\tau^a_y\chi_y=\chi_{y,a}$ that is zero on the orthogonal complement of $\chi_y$.
+
+Let $q$ be as in Lemma~\ref{lem:dipole}, with support in $\{\abs z\le b\}$, and let $q_a$ be the function that arises from $q$ if the first and the $a$-th coordinate are exchanged. Let $\Theta(X)=\prod_{i<k}\vartheta(\abs{x_i-x_k}/b)$ with a smooth function $\vartheta$ that is $0$ on $[0,8]$ and $1$ on $[16,\infty)$. For $X=(x_1,\dots,x_j)$ let
+\[
+ g(X)=\frac{\Theta(X)}{\sqrt{j!}\,R^{jd/2}}\det\big(\ip{\bar\chi_{x_k}}{G_i(x_k/R)}\big)_{i,k},
+\]
+\[
+ \Psi(X)=g(X)\prod_{k=1}^j\Big(1+\frac1R\sum_{a=1}^d\ \sum_{0<\abs z\le b}q_a(z)\,\tau^a_{x_k+z}\Big)\bigotimes_{y\in\Omega_R\setminus X}\chi_y .
+\]
+So around every hole one spin is turned with an amplitude of the order $R^{-1}$. The function $\Psi$ is antisymmetric, and for large $R$ all places $x_k+z$ belong to $\Omega_R\setminus X$. We take the product of $\Psi$ with a state without holes on $\Lambda\setminus\Omega_R$ that has the largest expectation of the sum of $P_{xy}$ over the bonds in this set. In the following $b$ is fixed, and $C_b$ does not depend on $R$.
+
+\emph{The norm and collisions of holes.} The terms with turned spins are orthogonal to the product state and have a norm of at most $C_bR^{-1}$. The determinant is antisymmetric, and with a smooth choice of the vectors $\chi_y$ near a point it is a smooth function of $X/R$. So for $\abs{x_1-x_2}\le18b$ it is at most $C_b/R$, and the sum of $\abs{g(X)}^2$, without $\Theta$, over the $X$ in which two holes have a distance of at most $18b$ is at most $C_bR^{-d-2}$. \emph{Here we need that the holes are fermions.} The sum of $\abs{g(X)}^2$ without $\Theta$ over all $X$ is a Riemann sum of a smooth function with compact support and integral $1$, so it is $1+O(R^{-2})$. Hence $\norm\Psi^2=1+O(C_bR^{-2})$.
+
+\emph{One hop.} We use \cite[Section 2]{I}: $\langle K\rangle$ is the sum over $i$, over the positions $\hat X$ of the other holes, and over the bonds $\langle x,y\rangle$, of $\norm{\Psi(\hat X;y)-U_{yx}\Psi(\hat X;x)}^2$, where $U_{yx}$ moves the spin at $y$ to $x$. Here $\Psi=0$ if two holes are neighbors. The terms in which two holes have a distance of at most $17b$ are bounded by $2\norm{\Psi(\hat X;y)}^2+2\norm{\Psi(\hat X;x)}^2$, and by the last paragraph their sum is at most $C_bR^{-d-2}=o(R^{-2})$. So let $y=x+\boldsymbol e_c$, and fix $\hat X$ such that all distances are larger than $17b$. Then $\Theta=1$ at both positions. The factors that belong to the other holes are the same in both terms. We choose the vectors $\chi_{y'}$ smooth near $x/R$. All terms are invariant under a change of phases. Let $g(x)=g(\hat X;x)$, and let $w_a=\chi_{x,a}$, a multiple of one vector orthogonal to $\chi_x$. Up to errors of the order $R^{-2}$ relative to $g$ and its scaled derivatives, the difference $\Psi(\hat X;y)-U_{yx}\Psi(\hat X;x)$ has the following components.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item No turned spin: $g(y)-\ip{\chi_x}{\chi_y}g(x)$. Since $\ip{\chi_x}{\chi_y}=\ip{\bar\chi_y}{\bar\chi_x}$, this is the component of the difference of the functions $\bar\chi g$ at $y$ and $x$ in the direction $\bar\chi_y$, that is, $R^{-1}$ times the component of $P\,\partial_cG$.
+\item The spin at $x$ is turned. In $\Psi(\hat X;y)$ the amplitude is $R^{-1}g(y)\sum_aq_a(-\boldsymbol e_c)w_a$. In $U_{yx}\Psi(\hat X;x)$ the spin at $x$ comes from $y$. Its part orthogonal to $\chi_x$ is $R^{-1}w_c$ for the spin $\chi_y$, and there is the turned spin at $y=x+\boldsymbol e_c$ with $R^{-1}\sum_aq_a(\boldsymbol e_c)w_a$. The difference is $R^{-1}g(x)\big[\sum_a(q_a(-\boldsymbol e_c)-q_a(\boldsymbol e_c))w_a-w_c\big]$. By the symmetry of $q_a$ only $a=c$ contributes, and this is $R^{-1}g(x)(v-1)w_c$.
+\item The spin at $x+z$ is turned, $z\ne0,\boldsymbol e_c$. The difference is $R^{-1}g(x)\sum_a(q_a(z-\boldsymbol e_c)-q_a(z))w_a$, with $q_a=0$ outside of its support.
+\end{enumerate}
+The components are orthogonal to each other. We sum the squares of (iii) over $z$ and over $c$. This is a sum over the bonds of $\Z^d\setminus\{0\}$, and the mixed terms with $a\ne a'$ vanish, since $q_aq_{a'}$ is odd in $z_a$. So for given $x$ and $\hat X$ the sum of (ii) and (iii) over $c$ is
+\[
+ \frac{\abs{g(x)}^2}{R^2}\sum_a\abs{w_a}^2\big[(1-v)^2+\mathcal D(q)\big]\le(\alpha+\xi)\,\frac{\abs{g(x)}^2}{R^2}\sum_a\abs{w_a}^2 ,
+\]
+and $\abs g^2\sum_a\abs{w_a}^2$ is the density of $\sum_a\abs{(1-P)\partial_aG}^2$ for $G=\bar\chi g$. Without $\Theta$ the function $g$ is a Slater determinant. So the sum over $i$, $\hat X$ and $x$ is a Riemann sum, we divide by $\norm\Psi^2=1+O(C_bR^{-2})$, and
+\[
+ R^2\langle K\rangle\le\sum_i\int\big(\abs{P\nabla G_i}^2+(\alpha+\xi)\abs{(1-P)\nabla G_i}^2\big)\dd x+o(1) .
+\]
+
+\emph{The exchange energy.} Since $-JP_{xy}\le0$, we may leave out the bonds with a site in $\Omega_R$. The bonds outside of $\Omega_R$ give $-JA(\Lambda\setminus\Omega_R)$, also after the division by $\norm\Psi^2$, where $A(V)$ is the largest expectation of $\sum_{\langle x,y\rangle\subset V}P_{xy}$ in states with one spin at every site of $V$. We have $F_0=-JA(\Lambda)$ and $A(\Lambda)\le A(\Lambda\setminus\Omega_R)+a\abs{\Omega_R}+CR^{d-1}$, by \cite[(4.1)]{V} for the cubes in $O_1$, where $C$ depends on $O_1$. Since $J\abs{\Omega_R}\le R^{-2}(\abs{O_1}+o(1))$, the loss of the exchange energy is at most $R^{-2}(a\abs{O_1}+o(1))$. Now we let $\xi\to0$.
+\end{proof}
+
+With Proposition~\ref{prop:smooth} we get
+\begin{equation}\label{eq:limsup}
+ \limsup R^2Y_j\le e_j(\X) .
+\end{equation}
+
+\section{The lower bound}\label{sec:lower}
+
+\subsection{Compactness}
+Let $0<\alpha<\alpha_d$, and let $\nu$ be a probability measure on the integers $s\ge1$ as in \cite[Section 4]{II,III}: for integers $n_0,s_0\ge1$ each of the $n_0$ blocks $[2^ns_0,2^{n+1}s_0)$, $0\le n<n_0$, has the weight $1/n_0$, uniformly distributed over the integers of the block. Let $\mathbb G$ be $\Z^d$ or the torus $\Lambda$. For a finite set $\Omega\subset\mathbb G$, projections $P(x)$ of rank one in $\C^2$ for $x\in\Omega$, $P(x)=0$ for $x\notin\Omega$, and an operator $0\le\Gamma\le P$ on $\ell^2(\mathbb G;\C^2)$ let
+\[
+ \bar\cQ(\Gamma)=\sum_{a=1}^d\int\frac1{s^2}\sum_x\tr\Big[A(x,y)\big(\Gamma(x,x)+\Gamma(y,y)-\Gamma(x,y)-\Gamma(y,x)\big)\Big]_{y=x+s\boldsymbol e_a}\dd\nu(s),
+\]
+\[
+ A(x,y)=\alpha+\tfrac{1-\alpha}2\big(P(x)+P(y)\big) .
+\]
+We consider two cases, $\X=\R^d$ and $\X=\T_\ell$, and in the second case $\Lambda$ is a sequence of tori with $L/R\to\ell$. In this case we use the length $L/\ell$ in place of $R$ in the definition of the scaled functions, such that $\Lambda$ becomes a subset of $\T_\ell$. We still write $R$, because the quotient of the two lengths tends to $1$.
+
+\begin{lemma}\label{lem:compact}
+Let $n\ge1$ and $M\ge1$. Consider sequences $R\to\infty$, $\alpha\to\alpha_\infty$ with $0<\alpha_\infty\le\alpha_d$, sets $\Omega_R$ that are contained in a cube of side $MR$ in $\Z^d$ if $\X=\R^d$, and in $\Lambda$ if $\X=\T_\ell$, and $P_R$, $0\le\Gamma_R\le P_R$ and $\nu_R$ as above, such that $2^{n_0}s_0/R\to0$, $s_0\to\infty$, $\Tr\Gamma_R\to n$, and such that
+\[
+ b_R=R^2\bar\cQ(\Gamma_R)+aR^{-d}\abs{\Omega_R}
+\]
+converges to a finite number $b$. For $\X=\R^d$ we may assume after translations that $\Omega_R\subset[0,MR]^d$. Then there are a subsequence and a function $\rho\ge0$ in $L^1(\X)$ such that the functions $R^d\tr\Gamma_R(\lfloor Rx\rfloor,\lfloor Rx\rfloor)$ converge to $\rho$ in $L^1(\X)$. We have $\int\rho\dd x=n$, and $\int\abs{\nabla\rho^{1/2}}^2\dd x\le b/\alpha_\infty$. With $\Omega=\{\rho>0\}$ there is $F\in\cA_n(\X)$ with $\Omega_F\subset\Omega$ and
+\begin{equation}\label{eq:compact}
+ b\ge\frac{\alpha_\infty}{\alpha_d}\,\cE(F)+a\,\abs{\Omega\setminus\Omega_F} .
+\end{equation}
+In particular $b\ge\frac{\alpha_\infty}{\alpha_d}e_n(\X)$. If $\alpha_\infty=\alpha_d$ and $b=e_n(\X)$, then $F$ is a minimizer, $\Omega=\Omega_F$ up to a set of measure zero, and the indicator functions of the scaled sets $\Omega_R$ converge in $L^1(\X)$ to $\one_{\Omega_F}$.
+\end{lemma}
+\begin{proof}
+Let $\Phi_R(x,x')=R^d\,\Gamma_R^{1/2}(\lfloor Rx\rfloor,\lfloor Rx'\rfloor)$ for $x,x'\in\X$, a function with values in the $2\times2$ matrices and with support in a fixed bounded set. Then $\norm{\Phi_R}^2=\Tr\Gamma_R$, $P_R(\lfloor Rx\rfloor)\Phi_R(x,x')=\Phi_R(x,x')$, and with $\sigma=s/R$ and $\Delta_{\sigma,a}\Phi(x,x')=\Phi(x+\sigma \boldsymbol e_a,x')-\Phi(x,x')$
+\begin{equation}\label{eq:QPhi}
+ R^2\bar\cQ(\Gamma_R)=\sum_a\int\frac1{\sigma^2}\iint\ip{\Delta_{\sigma,a}\Phi_R}{A_R(x,x+\sigma \boldsymbol e_a)\,\Delta_{\sigma,a}\Phi_R}\dd x\dd x'\dd\nu_R ,\qquad A_R\ge\alpha .
+\end{equation}
+
+\emph{Compactness.} For one of the $n_0$ blocks the mean of $\sigma^{-2}\norm{\Delta_{\sigma,a}\Phi_R}^2$ over the block is at most $C$, for all $a$. Let this block be $[S,2S)$. For an integer $0\le s'\le\frac S2$ we write a shift by $s'$ as a shift by $s$ and one by $-(s-s')$, and average over $\frac32S\le s<2S$. So $\norm{\Delta_{s'/R,a}\Phi_R}\le CS/R$. There is an $s$ in the block with $\norm{\Delta_{s/R,a}\Phi_R}\le Cs/R$, and a shift by a number $\eta\geq s/R$ is a sum of at most $\eta R/s$ such shifts and at most four shifts by less than $\frac S2$ and one of less than $R^{-1}$. So
+\[
+ \norm{\Delta_{\eta,a}\Phi_R}\le C\eta+C\,2^{n_0}s_0/R\qquad(\eta\ge0) ,
+\]
+and the last term goes to zero. The same holds for shifts in $x'$, because $\Gamma_R^{1/2}$ is self-adjoint. By the theorem of Kolmogorov and Riesz a subsequence converges strongly in $L^2(\X^2)$ to a function $\Phi$, and we may assume that $\int\abs{\Phi_R-\Phi}^2\dd x'\to0$ for almost every $x$. The limit $\Phi$ is the kernel of an operator $\Gamma^{1/2}$ with $0\le\Gamma\le1$ and $\Tr\Gamma=n$. Let $\varrho(x)=\int\Phi(x,x')\Phi(x,x')^*\dd x'$. This is a limit of matrices of rank at most one. Let $\Omega=\{\varrho\ne0\}$, and let $P(x)$ be the projection onto the range of $\varrho(x)$ for $x\in\Omega$. Then $P_R(\lfloor Rx\rfloor)\to P(x)$ for almost every $x\in\Omega$, $P\Phi=\Phi$, and $\abs\Omega\le\liminf R^{-d}\abs{\Omega_R}$ by Fatou's lemma.
+
+\emph{Lower semicontinuity.} The functions $D_R=\sigma^{-1}\Delta_{\sigma,a}\Phi_R$ are bounded in $L^2(\dd\nu_R\dd x\dd x')$. For a smooth test function $Y$ with compact support $\iint\ip Y{D_R}\to-\iint\ip{\partial_aY}\Phi$, uniformly for all $\sigma$ in the support of $\nu_R$, because these $\sigma$ go uniformly to zero. It follows that $\Phi$ has the weak derivatives $\partial_a\Phi\in L^2$ with respect to $x$, and that the convergence holds for every $Y\in L^2$, in the average over $\nu_R$. We have $\partial_a\Phi=0$ almost everywhere outside of $\Omega$. Moreover $A_R(x,x+\sigma \boldsymbol e_a)Y\to(\alpha_\infty+(1-\alpha_\infty)P(x))Y$ in $L^2(\dd\nu_R\dd x\dd x')$, if $Y=0$ outside of $\Omega$, since the functions $\Phi_R(\cdot+\sigma \boldsymbol e_a,\cdot)$ converge to $\Phi$ as well, uniformly in $\sigma$. We use $\ip D{AD}\ge2\re\ip{AY}D-\ip Y{AY}$ with $Y=\partial_a\Phi$ and get
+\[
+ \liminf R^2\bar\cQ(\Gamma_R)\ge\iint\big(\abs{P\nabla\Phi}^2+\alpha_\infty\abs{(1-P)\nabla\Phi}^2\big)\dd x\dd x' .
+\]
+
+\emph{The lower bound.} We have $\tr\Gamma_R(\lfloor Rx\rfloor,\lfloor Rx\rfloor)R^d=\int\abs{\Phi_R(x,x')}^2\dd x'$, and this converges in $L^1(\X)$ to $\rho=\tr\varrho$, so $\Omega=\{\rho>0\}$. Let $\Gamma=\sum_l\nu_l\kb{G_l}$ with orthonormal $G_l$, $0<\nu_l\le1$ and $\sum_l\nu_l=n$. The $G_l$ belong to $H^1(\X;\C^2)$, vanish outside of $\Omega$ and satisfy $PG_l=G_l$. We have $\rho=\sum_l\nu_l\abs{G_l}^2$, so $\abs{\nabla\rho^{1/2}}^2\le\sum_l\nu_l\abs{\nabla G_l}^2$, and this gives the bound for $\rho^{1/2}$. The right side of the last formula is $\sum_l\nu_l\,\fq'(G_l)$, where $\fq'$ is the form in \eqref{eq:energy} with $P$ and with $\alpha_\infty$ in place of $\alpha_d$. Since $0\le\nu_l\le1$, this is at least the sum of the first $n$ eigenvalues of the form $\fq'$ on the space of all functions in $H^1$ with these properties. The first $n$ eigenfunctions are an element $F$ of $\cA_n(\X)$ with $\Omega_F\subset\Omega$. So
+\[
+ b\ge\sum_{i\le n}\fq'(F_i)+a\,\liminf R^{-d}\abs{\Omega_R}\ge\sum_{i\le n}\fq'(F_i)+a\abs\Omega\ge\frac{\alpha_\infty}{\alpha_d}\,\cE(F)+a\,\abs{\Omega\setminus\Omega_F} .
+\]
+
+\emph{The case of equality.} Now let $\alpha_\infty=\alpha_d$ and $b=e_n(\X)$. Then all these inequalities are equalities. So $F$ is a minimizer, $\abs{\Omega\setminus\Omega_F}=0$, and $R^{-d}\abs{\Omega_R}\to\abs\Omega$ along a subsequence. For almost every $x\in\Omega$ the limit $\rho(x)$ is positive, so $x$ belongs to the scaled set $\Omega_R$ for large $R$ in the subsequence. With the convergence of the volumes this gives the last claim.
+\end{proof}
+
+\subsection{From states to one-particle density matrices}
+
+For the sum of the $P_{xy}$ over the bonds of $\Lambda$ let $A(\Lambda)=-F_0/J$ be the largest expectation in states without holes. For a state with $n$ holes let $D=A(\Lambda)-\sum_{\langle x,y\rangle}\langle P_{xy}\rangle$. If the empty sites are filled with arbitrary spins, $\sum\langle P_{xy}\rangle$ does not decrease. So $D\ge0$, and
+\begin{equation}\label{eq:KD}
+ \langle H_{tJ}\rangle+2dn-F_0=\langle K\rangle+JD .
+\end{equation}
+
+\begin{proposition}\label{prop:states}
+Let $n\ge1$ and $R\to\infty$. We consider two cases.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item $\X=\R^d$, and $\Lambda$ is a torus with an even side in $[4MR,4MR+2]$, where $M\ge1$ is fixed. Let $Q\subset\Lambda$ be a box with sides in $[q,2q]$, $q=\lceil MR\rceil$, and consider states of the projected model on $\Lambda$ with $n$ holes, which are all in $Q$.
+\item $\X=\T_\ell$ and $L/R\to\ell$, and we consider arbitrary states of the projected model on $\Lambda$ with $n$ holes. Here let $Q=\Lambda$.
+\end{enumerate}
+If $R^2(\langle K\rangle+JD)\to e'$ along such a sequence, then $e'\ge e_n(\X)$. If $e'=e_n^\ell$ in the case (b), then the statements of Theorem~\ref{thm:region} on the limits \eqref{eq:holelaw} and \eqref{eq:spinlaw} hold for these states, with $n$ in place of $j$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1, readings of the exchange energy.} We use the ensemble of states $\psi_s$ from \cite[Lemma 6.1]{G} as in \cite[Section 3, Step 2]{V}. There the torus is divided into cells $B_i$ with sides in $[l,2l]$, $l\to\infty$, $l/R\to0$, and $s=(s_i)$ are readings of the operators $A_i=\abs{B_i}^{-1}\sum_{\langle x,y\rangle\subset B_i}P_{xy}$. These operators commute with each other and with the positions of the holes. So the average of the laws of the positions in the $\psi_s$ is the law in the given state. We write $\langle\cdot\rangle_s$ for the expectation in $\psi_s$ and $\E$ for the average over $s$. There are $\tau_R\to0$ such that for the union $\Omega_s$ of the cells with $s_i\le\tau_R$, and with $v_s=R^{-d}\abs{\Omega_s}$,
+\begin{equation}\label{eq:readings}
+ \E R^2\langle K\rangle_s\le R^2\langle K\rangle+o(1),\qquad a\,\E v_s\le R^2JD+o(1),\qquad\E\sum_{x\notin\Omega_s}\langle p_x\rangle_s=o(1) ,
+\end{equation}
+where $p_x$ is the projection onto the event that there is a hole at $x$.
+
+\emph{Step 2, one-particle density matrices.} Now we use the results of \cite{II} for $d=3$ and of \cite{III} for $d=2$. There a state is resolved into labels $\omega$ with antisymmetric functions $f_\omega$ of the positions of the holes, $\int\norm{f_\omega(X)}^2\dd\omega$ is the probability of $X$, and there are directions $\bar\chi_D$ for the cells $D$ of another partition. Let $0<\alpha<\alpha_d$ and let $\delta>0$ be small. The estimate \cite[(9.2)]{II} and \cite[(10.3)]{III}, with $\varepsilon=R^{-1}$, states that for large $R$
+\begin{equation}\label{eq:onebody}
+ (1+C\delta)R^2\langle K\rangle_s+C\delta n\ge\int\norm{f_\omega}^2R^2\bar\cQ(\Gamma_\omega)\dd\omega .
+\end{equation}
+Here $C$ may depend on $\alpha$, and $\Gamma_\omega$ is the one-particle density matrix of the function $f_\omega/\norm{f_\omega}$, multiplied with $\bar\chi_{D(x)}\bar\chi_{D(x')}^*$. So $0\le\Gamma_\omega\le P_\omega$ with $P_\omega(x)=\kb{\bar\chi_{D(x)}}$, because $f_\omega$ is antisymmetric, and $\Tr\Gamma_\omega=n$. The measure $\nu$ satisfies $2^{n_0}s_0\in[\frac12\eta R,\eta R]$, where $n_0$ is large and $\eta$ is as small as we like. The numbers are chosen in the order $\alpha$, $\delta$, $n_0$, $\eta$, and then $R\to\infty$, so that also $s_0\to\infty$. In \cite{II,III} the number $\alpha$ has a fixed value, which is needed there for a trace inequality in a later step. The proofs of these two estimates use only that $0<\alpha<\alpha_d$. The side of the torus has to be larger than $2^{n_0+3}s_0$ and than a multiple of the sides of the cells $D$, which are $o(R)$. This holds here for small $\eta$ and large $R$. In \cite{III} the matrix $A(x,y)$ is replaced by $1$ for some pairs, which makes the form larger.
+
+Let $\Gamma'_\omega=\one_{\Omega_s}\Gamma_\omega\one_{\Omega_s}$. As in Step 3 of the proofs of \cite[Theorem 9.1]{II} and \cite[Theorem 10.1]{III},
+\[
+ \bar\cQ(\Gamma_\omega')\le(1+\delta)\bar\cQ(\Gamma_\omega)+C_\delta R^{-2}\Tr\one_{\Lambda\setminus\Omega_s}\Gamma_\omega ,
+\]
+where $C_\delta$ may also depend on $\alpha$, $n_0$ and $\eta$, and the form does not increase if $P_\omega$ is replaced by $0$ outside of $\Omega_s\cap Q$. The average of the last trace over $\omega$ and $s$ goes to zero as $R\to\infty$. We take $\delta\to0$, $\alpha\to\alpha_d$ and $\eta\to0$ so slowly as $R\to\infty$ that all error terms still go to zero. Let
+\[
+ \cB_{s,\omega}=R^2\bar\cQ(\Gamma'_\omega)+a\,v_s ,
+\]
+and let $\mathbb P$ be the probability measure for $(s,\omega)$ with the weight $\norm{f_\omega}^2$ for $\omega$. We denote its expectation by $\E_*$. Then
+\begin{equation}\label{eq:brackets}
+ \E_*\cB_{s,\omega}\le e'+o(1),\qquad\E_*\,(n-\Tr\Gamma'_\omega)=o(1) .
+\end{equation}
+
+\emph{Step 3, the energy.} By \eqref{eq:brackets} and Markov's inequality there are $s$ and $\omega$ with $\Tr\Gamma'_\omega\ge n-o(1)$ and $\cB_{s,\omega}\le e'+o(1)$. In the case (a) the holes are in $Q$, and for large $R$ the shifts by at most $2^{n_0}s_0\le\eta R$ do not lead from $Q$ around the torus back to $Q$. So we can regard $\Gamma'_\omega$ as an operator on $\ell^2(\Z^d;\C^2)$ and $\Omega_s\cap Q$ as a subset of $\Z^d$ in a cube of side $4MR$. Lemma~\ref{lem:compact} for a subsequence of these $\Gamma'_\omega$ and the sets $\Omega_s\cap Q$ gives $e'\ge e_n(\X)$ in both cases.
+
+\emph{Step 4, limits of the states.} Now let $e'=e_n^\ell$ in the case (b). For $(s,\omega)$ let $p_{s,\omega}$ be the symmetric probability measure on $(\T_\ell)^n$ that gives the weight $\norm{f_\omega(X)}^2/\norm{f_\omega}^2$ to the scaled positions $X$. Let $S_s$ be the measure on $\T_\ell$ with $S_s(g)=R^{-d}\sum_i(s_i)_+\sum_{x\in B_i}g(x/R)$. The functions $G(X)$ and the $A_i$ commute with the measurement. In the states $\psi_s$ each $A_i$ differs from $s_i$ by at most $\eta_R$, with $\eta_R\to0$, see \cite[Section 6]{G}. And only a fraction $C/l$ of the bonds connects different cells. So for all continuous functions $G$ and $g$
+\begin{gather*}
+ \langle G(X)\rangle=\E_*\int G\dd p_{s,\omega},\\
+ \Big\langle \frac{G(X)}{R^d}\sum_{\langle x,y\rangle}\frac{g(x/R)+g(y/R)}2P_{xy}\Big\rangle=\E\,\langle G(X)\rangle_s\,S_s(g)+o(1)=\E_*\,S_s(g)\int G\dd p_{s,\omega}+o(1) .
+\end{gather*}
+We claim that there are $\xi_R\to0$ such that the following three properties hold with a probability $1-o(1)$,
+\begin{equation}\label{eq:good}
+ \Tr\Gamma'_\omega\ge n-\xi_R,\qquad\cB_{s,\omega}\le e_n^\ell+\xi_R,\qquad\frac1{R^d}\sum_{B_i\not\subset\Omega_s}\abs{B_i}\,\abs{a-s_i}\le\xi_R .
+\end{equation}
+For the first one this follows from \eqref{eq:brackets}. By Lemma~\ref{lem:compact} the infimum of $\cB_{s,\omega}$ over all $(s,\omega)$ with the first property is at least $e_n^\ell-o(1)$. With $\cB_{s,\omega}\ge0$ and \eqref{eq:brackets} it follows that $\cB_{s,\omega}\to e_n^\ell$ in probability, and $\E_*\cB_{s,\omega}\to e_n^\ell$. By \eqref{eq:readings} and \eqref{eq:onebody} $\E_*\cB_{s,\omega}\le R^2\langle K\rangle+a\,\E v_s+o(1)$, and $R^2\langle K\rangle+R^2JD\to e_n^\ell$. So $R^2JD\le a\,\E v_s+o(1)$. On the other hand it is shown in \cite[Section 3, Step 2]{V} that
+\[
+ R^2JD\ge\E\frac1{R^d}\sum_i\abs{B_i}\big(a-\langle A_i\rangle_s\big)-o(1) ,
+\]
+where all terms of the sum are nonnegative, and the cells in $\Omega_s$ contribute at least $(a-o(1))\,\E v_s$. So the contribution of the other cells goes to zero. This gives the third property.
+
+The pairs $(p_{s,\omega},S_s)$ are random elements of a compact metrizable space, the product of the space of symmetric probability measures on $(\T_\ell)^n$ and of a space of measures on $\T_\ell$ with a bounded total mass, both with the weak topology. Let $\cP_R$ be the set of the pairs with \eqref{eq:good}, and let $\cP_0$ be the set of all limits of sequences of elements of $\cP_{R_i}$ with $R_i\to\infty$ along the given sequence. This is a closed set, and by compactness $\cP_R$ is contained in every given neighborhood of $\cP_0$ if $R$ is large. After passing to a subsequence the distributions of the pairs converge weakly to a probability measure $m'$, and $m'(\cP_0)=1$. So the limits of the expectations above are the integrals of $\int G\dd p$ and of $S(g)\int G\dd p$ with respect to $m'$.
+
+It remains to show that every $(p,S)\in\cP_0$ has the properties in Theorem~\ref{thm:region}. Let $(p,S)$ be the limit of $(p_{s,\omega},S_s)$ along a sequence with \eqref{eq:good}. The expected number of points of $p_{s,\omega}$ at a site $x$ is $\tr\Gamma_\omega(x,x)$, and $\Tr(\Gamma_\omega-\Gamma'_\omega)\to0$. By Lemma~\ref{lem:compact} the scaled densities converge along a subsequence in $L^1(\T_\ell)$ to a function $\rho$ with $\{\rho>0\}=\Omega_F$ up to a set of measure zero, for a minimizer $F$ for $e_n^\ell$. So $\rho=\rho_p$ is the density of the points of $p$. Moreover the indicator functions of the scaled sets $\Omega_s$ converge in $L^1$ to $\one_{\Omega_F}$. We have $s_i\le\tau_R$ for the cells in $\Omega_s$, and the third property in \eqref{eq:good} for the others. So $S=a\one_{\T_\ell\setminus\Omega_F}\dd x$. By Theorem~\ref{thm:connected} the set $\Sigma_p=\supp\abs F$ is connected and equal to $\Omega_F$ up to a set of measure zero. In particular $S$ is determined by $p$, and we take for $m$ the distribution of $p$ under $m'$.
+\end{proof}
+
+\subsection{Holes in a box}
+For a box $Q$ in $\Z^d$ and $0\le n\le\abs Q$ let $E_Q(n)$ be the lowest energy of $n$ holes in $Q$, with an open boundary and without interactions with the outside, as in \cite[Section 4]{V}. The energy $2dn$ is included.
+
+\begin{corollary}\label{cor:box}
+Let $n\ge1$ and $M\ge1$. As $R\to\infty$,
+\[
+ \liminf\ \inf_Q\ R^2\big(E_Q(n)+aJ\abs Q\big)\ge e_n ,
+\]
+where the infimum runs over the boxes $Q$ with sides in $[q,2q]$, $q=\lceil MR\rceil$.
+\end{corollary}
+\begin{proof}
+Consider a sequence of boxes for which $R^2(E_Q(n)+aJ\abs Q)$ converges to a finite number. We regard $Q$ as a part of a torus $\Lambda$ as in Proposition~\ref{prop:states}(a). We take the product of a ground state for $E_Q(n)$ and of a state without holes on $\Lambda\setminus Q$ with the largest exchange. By \cite[Lemma 4.1]{V} and its proof $R^2(\langle K\rangle+JD)\le R^2(E_Q(n)+aJ\abs Q)+o(1)$ for this state. The claim follows from the proposition.
+\end{proof}
+
+\section{Proof of the theorems}\label{sec:proofs}
+
+\subsection{The energies}
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+The infimum is attained by Lemma~\ref{lem:existence}. By \cite[Theorem 1.2]{G} $\abs{X_j-Y_j}\le CjU^{-2/(d+1)}=o(R^{-2})$, so it is enough to consider $Y_j$. The upper bounds are in \eqref{eq:limsup}. The lower bound for (ii) is Proposition~\ref{prop:states}(b) for a ground state of $H_{tJ}$, because $Y_j=\langle K\rangle+JD$ by \eqref{eq:KD}.
+
+For (i) consider any states of the projected model with $j$ holes on tori with $L/R\to\infty$, and let
+\[
+ y=R^2\big(\langle H_{tJ}\rangle+2dj-F_0\big) .
+\]
+Let $M\ge1$, $q=\lceil MR\rceil$ and $w=\lceil M^{1/2}R\rceil$. By \cite[Proposition 5.1]{V} there are a partition of $\Lambda$ into boxes with sides in $[q,2q]$, random positions $X=(x_1,\dots,x_j)$ with the joint law of the positions of the holes in the given state, and a random set $S\subset\{1,\dots,j\}$ such that with $n_Q=\#\{i\in S:x_i\in Q\}$
+\[
+ \E(j-\abs S)\le\frac{Cj}{M^{1/2}},\qquad y\ge\E\sum_{Q:\,n_Q\ge1}R^2\big(E_Q(n_Q)+aJ\abs Q\big)-\frac{C_{j,M}}R-\frac{Cj}{M^{3/2}} .
+\]
+Since $n_Q\le j$, Corollary~\ref{cor:box} gives for fixed $M$
+\begin{equation}\label{eq:boxsum}
+ y\ge\E\sum_{Q:\,n_Q\ge1}e_{n_Q}-\frac{Cj}{M^{3/2}}-o(1)\qquad(R\to\infty) ,
+\end{equation}
+where $o(1)$ does not depend on the states and on $L$. By \eqref{eq:subadditive} the sum is at least $e_{\abs S}\ge e_j-(j-\abs S)e_1$, with $e_0=0$. So $\liminf y\ge e_j-C_jM^{-1/2}$, and $M$ is arbitrary. For ground states $y=R^2Y_j$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:hubbard}]
+This follows from Theorems~\ref{thm:limit}(i) and \ref{thm:connected}, because
+\[
+ E_j+E_k-E_{j+k}-E_0=X_j+X_k-X_{j+k} ,
+\]
+and the same holds for $F$ and $Y$.
+\end{proof}
+
+\subsection{The holes in the projected model}
+For ground states of $H_{tJ}$ Theorem~\ref{thm:region} is Proposition~\ref{prop:states}(b), because $R^2(\langle K\rangle+JD)=R^2Y_j\to e_j^\ell$ by Theorem~\ref{thm:limit}(ii). More generally it holds for all sequences of states with $j$ holes for which the expectation of $H_{tJ}$ is $F_j+o(R^{-2})$. The next lemma is about larger tori.
+
+\begin{lemma}\label{lem:cluster}
+For every $j\ge1$ and $\zeta>0$ there are $M$, $R_0$ and $\varepsilon>0$ such that for $R\ge R_0$ and $L\ge R_0R$, in every state with $j$ holes and an expectation of $H_{tJ}$ of at most $F_j+\varepsilon R^{-2}$, all $j$ holes lie in one cube of side $MR$, with probability at least $1-\zeta$.
+\end{lemma}
+\begin{proof}
+For $j=1$ there is nothing to prove. For $j\ge2$ let $g_j$ be the minimum of $e_{n_1}+\dots+e_{n_k}-e_j$ over all $k\ge2$ and $n_i\ge1$ with $n_1+\dots+n_k=j$. By Theorem~\ref{thm:connected} $g_j>0$. For a state as in the lemma $y\le R^2Y_j+\varepsilon=e_j+\varepsilon+o(1)$. If $\abs S=j$ and the holes are in at least two different boxes, then the sum in \eqref{eq:boxsum} is at least $e_j+g_j$. In all cases it is at least $e_j-(j-\abs S)e_1$. Let $P$ be the probability of the first event. Then \eqref{eq:boxsum} gives
+\[
+ e_j+\varepsilon+o(1)\ge e_j+g_jP-\frac{C_j}{M^{1/2}}-o(1) .
+\]
+The probability of $\abs S<j$ is at most $CjM^{-1/2}$. If neither of the two events occurs, all holes are in one box with sides of at most $2q\le4MR$. So the probability that this is not the case is at most $C_j(1+g_j^{-1})M^{-1/2}+g_j^{-1}\varepsilon+o(1)$. We choose $M$ large, $\varepsilon$ small and then $R_0$ large, and write $M$ for $4M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:size}]
+Part (i) is Proposition~\ref{prop:size}. Let $\mathsf s=C_1\,j^{1/d}$. We say that a configuration of the holes is \emph{good} if all holes lie in one cube of side $\frac12\mathsf sR$. If (ii) is false for some $j$ and $\zeta$, then there are a sequence $R\to\infty$ with $L/R\to\ell\in[\mathsf s,\infty]$ and states with $j$ holes for which the expectation of $H_{tJ}$ is $F_j+o(R^{-2})$, and the probability of the good configurations is less than $1-\zeta$.
+
+\emph{Step 1, $\ell<\infty$.} We use Theorem~\ref{thm:region} for these states. After passing to a subsequence the laws of the scaled positions $X$ converge weakly to $\int p\dd m(p)$. By Proposition~\ref{prop:size} the points of almost every $p$ lie almost surely in a cube of side $\frac14\mathsf s$. The configurations in $(\T_\ell)^j$ whose points lie in one open cube of side $\frac13\mathsf s$ form an open set. So the probability of this set converges to $1$. This is a contradiction.
+
+\emph{Step 2, $\ell=\infty$, localization.} Let $\ell=\infty$. We consider a vector $\psi$, by a purification of the state, and we fix a large number $M$. In the following $C$ may depend on $j$, and $o(1)$ goes to zero as $R\to\infty$ for fixed $M$. Let $\eta$ be a smooth function with support in $(-\frac12,\frac12)^d$ that is not zero, and for $y\in\Lambda$ let
+\[
+ \theta_y(X)=\gamma\prod_{i=1}^j\eta\Big(\frac{x_i-y}{MR}\Big),\qquad w(X)=\sum_{y\in\Lambda}\theta_y(X)^2,\qquad\gamma^{-2}=\sum_y\eta\Big(\frac y{MR}\Big)^{2j} .
+\]
+Then $w\le1$ by H\"older's inequality, and $w(X)\ge1-C/M^{1/2}$ if all holes lie in a cube of side $M^{1/2}R$. By Lemma~\ref{lem:cluster} there are $\zeta_M\to0$ as $M\to\infty$ such that $\sum_y\norm{\theta_y\psi}^2=\langle w\rangle\ge1-\zeta_M$ for large $R$. For states $\varphi$ with $j$ holes let $\mathsf q(\varphi)=\ip\varphi{(H_{tJ}-F_j)\varphi}\ge0$. The functions $\theta_y$ and $w$ commute with the $P_{xy}$. A hop of one hole changes $\sum_y(\theta_y(X)-\theta_y(X'))^2$ by at most $C(MR)^{-2}$, and there are at most $2dj$ possible hops. So
+\[
+ \sum_y\mathsf q(\theta_y\psi)=\re\ip{w\psi}{(H_{tJ}-F_j)\psi}+\frac12\sum_y\ip\psi{[\theta_y,[H_{tJ},\theta_y]]\psi}\le\big(\mathsf q(w\psi)\,\mathsf q(\psi)\big)^{1/2}+\frac C{M^2R^2} .
+\]
+Here $\mathsf q(\psi)=o(R^{-2})$. Moreover $\mathsf q(w\psi)$ is at most the expectation of $K+J(A(\Lambda)-\sum P_{xy})$ in $w\psi$. Both terms are positive operators, and the second one commutes with $w$. So $\mathsf q(w\psi)\le2\langle K\rangle+CR^{-2}+JD\le CR^{-2}$. So the sum of the $\mathsf q(\theta_y\psi)$ is at most $CM^{-2}R^{-2}$ for large $R$. We consider the normalized states $\psi_y=\theta_y\psi/\norm{\theta_y\psi}$ with the weights $\norm{\theta_y\psi}^2$. Apart from the weight $1/M$ all of them satisfy
+\begin{equation}\label{eq:psiy}
+ \mathsf q(\psi_y)\le CM^{-1}R^{-2} .
+\end{equation}
+Since $w\le1$, the probability of a set of configurations in $\psi$ is at least the sum of its probabilities in the states $\psi_y$, multiplied with these weights, and the sum of the weights is at least $1-\zeta_M$. So it is enough to show that the probability of the good configurations in all states with \eqref{eq:psiy} is at least $1-\frac\zeta4$, if $M$ is large and then $R$ is large.
+
+\emph{Step 3, one drop.} In the state $\psi_y$ all holes lie in the cube of side $MR$ around $y$. Let $Q$ be the box of side $\lceil\frac32MR\rceil$ around $y$. We regard $Q$ as a part of a torus $\Lambda'$ with an even side in $[4MR,4MR+2]$, and we take the product of the state $\psi_y$, restricted to the sites in $Q$, and of a state without holes on $\Lambda'\setminus Q$ with the largest exchange. This does not change $\langle K\rangle$ and the law of the positions. By \cite[(4.1)]{V}, used for $Q$ on both tori, $JD$ increases by at most $CJ(MR)^{d-1}=o(R^{-2})$. So for the new states $R^2(\langle K\rangle+JD)\le e_j+CM^{-1}+o(1)$. We use Steps 1 and 2 of the proof of Proposition~\ref{prop:states} in the case (a). As in Step 4 there, Lemma~\ref{lem:compact} shows that $\cB_{s,\omega}\ge e_j-o(1)$ for all $(s,\omega)$ with $\Tr\Gamma'_\omega\ge j-o(1)$. So by \eqref{eq:brackets} and Markov's inequality, for large $R$ and apart from a probability of $CM^{-1/2}$ for $(s,\omega)$,
+\begin{equation}\label{eq:nearly}
+ \cB_{s,\omega}\le e_j+M^{-1/2},\qquad\Tr\Gamma'_\omega\ge j-o(1) .
+\end{equation}
+Assume that for arbitrarily large $M$ there are sequences $R\to\infty$ and $(s,\omega)$ with \eqref{eq:nearly} for which the probability of the good configurations under $p_{s,\omega}$ is less than $1-\frac\zeta8$. Lemma~\ref{lem:compact} gives for each of these $M$ a function $\rho^M$ on $\R^d$ with $\int\rho^M=j$, which is the limit in $L^1$ of the scaled densities of the points of $p_{s,\omega}$, and $F^M\in\cA_j(\R^d)$ with $\Omega_{F^M}\subset\Omega^M=\{\rho^M>0\}$ and
+\[
+ e_j+M^{-1/2}\ge\cE(F^M)+a\,\abs{\Omega^M\setminus\Omega_{F^M}} .
+\]
+Now we let $M\to\infty$. By Lemma~\ref{lem:almost} and Proposition~\ref{prop:size} there are cubes $\mathsf W_M$ of side $\frac14\mathsf s$ with $\abs{\Omega^M\setminus\mathsf W_M}\to0$ along a subsequence. By Lemma~\ref{lem:compact} the functions $(\rho^M)^{1/2}$ are bounded in $H^1(\R^d)$. So as in \eqref{eq:GN}
+\[
+ \int_{\R^d\setminus\mathsf W_M}\rho^M\dd x\le C\,\abs{\Omega^M\setminus\mathsf W_M}^{2/(d+2)}\longrightarrow0 .
+\]
+For large $M$ this is smaller than $\frac\zeta{16}$, and then for large $R$ the expected number of the points of $p_{s,\omega}$ outside of the scaled cube $\mathsf W_M$, enlarged by one lattice unit, is smaller than $\frac\zeta8$. This is a contradiction. So for large $M$ and then large $R$ the probability of the good configurations in $\psi_y$ is at least $1-\frac\zeta8-CM^{-1/2}$. This proves (ii).
+
+Part (iii) is proved at the end of the next subsection.
+\end{proof}
+
+\subsection{The holes in the Hubbard model}
+
+\begin{lemma}\label{lem:transfer}
+Let $\psi$ be a ground state of $H$ with $N-j$ electrons, let $U$ be large and $N\le U^2$. There is a state of the projected model with $j$ holes in which the expectation of $H_{tJ}$ is at most $F_j+C_j(N/U^2+1/U)$, and which has the following property. For every operator $O$ with $\norm O\le1$ on the range of $\Pi$ the expectations of $\Pi O\Pi$ in $\psi$ and in this state differ by at most $C_jN^{1/2}/U$.
+\end{lemma}
+\begin{proof}
+We may assume that $\psi$ is a vector. We use the proof of \cite[Lemma 4.1]{G}. Let $N_2$ be the number of the doubly occupied sites, let $V_+$ be the part of $V_{\rm hop}$ that increases $N_2$ by one, $V_-=V_+^*$, and $S=(V_+-V_-)/U$. So $S^*=-S$. For the state $\varphi=e^S\psi$ it is shown there that
+\[
+ \langle N_2\rangle_\varphi\le C\Big(\frac N{U^3}+\frac j{U^2}\Big) .
+\]
+Then the coherence between different sets of doubly occupied sites is removed, the doubly occupied sites are replaced by sites with one electron, and as many empty sites are filled. The new state has $j$ holes, and the expectation of $H_{tJ}$ is at most $F_j+C(N/U^2+j/U)$. The part of $\varphi$ with $N_2=0$ is not changed by these operations. So the expectations of $\Pi O\Pi$ in $\varphi$ and in the new state differ by at most the probability of $N_2\ge1$ in $\varphi$, which is at most $\langle N_2\rangle_\varphi$.
+
+It remains to compare $\varphi$ and $\psi=e^{-S}\varphi$. Since $V_-\Pi=0$, we have
+\[
+ \norm{\varphi-\psi}\le\norm{(e^{-S}-1)\Pi\varphi}+2\norm{(1-\Pi)\varphi}\le\norm{S\Pi\varphi}+2\langle N_2\rangle_\varphi^{1/2}\le\frac1U\norm{V_+\Pi\varphi}+2\langle N_2\rangle_\varphi^{1/2} .
+\]
+The operator $\Pi V_-V_+\Pi$ is a sum of at most $CN$ products of two hops, because the doubly occupied site that $V_+$ creates must be removed by $V_-$. So $\norm{V_+\Pi\varphi}^2\le CN$ and $\norm{\varphi-\psi}\le C_jN^{1/2}/U$. The expectations of $\Pi O\Pi$ in $\varphi$ and $\psi$ differ by at most $2\norm{\varphi-\psi}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:region} for $H$]
+Here $N\le CR^d$ and $U=4R^{d+2}$. So $N/U^2+1/U=O(R^{-d-2})=o(R^{-2})$, and the state in Lemma~\ref{lem:transfer} has the energy $F_j+o(R^{-2})$. With $O=1$ we see that the probability of a doubly occupied site in $\psi$ goes to zero. The operators in \eqref{eq:holelaw} and \eqref{eq:spinlaw} have bounded norms, so their expectations in $\psi$ have the same limits as in the state of the projected model, and the claim follows from the last subsection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:size}\textup{(iii)}]
+Let $R_0$ and $\varepsilon$ be the numbers in (ii) for $\frac\zeta2$ in place of $\zeta$. If $N\le\varepsilon'U^2R^{-2}$ with a small $\varepsilon'\le\varepsilon$, and $R$ is large, then the state in Lemma~\ref{lem:transfer} has an energy of at most $F_j+\varepsilon R^{-2}$. The probabilities of the event that there is no doubly occupied site and that all empty sites lie in one cube of side $\frac12C_1\,j^{1/d}R$ differ by at most $C_j\varepsilon'^{1/2}R^{-1}\le\frac\zeta2$ in the two states. So (iii) follows from (ii), with $\varepsilon'$ in place of $\varepsilon$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{AC} H. W. Alt and L. A. Caffarelli, Existence and regularity for a minimum problem with free boundary, J. Reine Angew. Math. \textbf{325} (1981), 105--144.
+\bibitem{DW} B. Dou\c cot and X. G. Wen, Instability of the Nagaoka state with more than one hole, Phys. Rev. B \textbf{40} (1989), 2719--2722.
+\bibitem{EBHA} E. Eisenberg, R. Berkovits, D. A. Huse and B. L. Altshuler, Breakdown of the Nagaoka phase in the two-dimensional $t$-$J$ model, Phys. Rev. B \textbf{65} (2002), 134437.
+\bibitem{EKL} V. J. Emery, S. A. Kivelson and H. Q. Lin, Phase separation in the $t$-$J$ model, Phys. Rev. Lett. \textbf{64} (1990), 475--478.
+\bibitem{G} D. Goel, Two holes bind and magnetic phases coexist in the repulsive Hubbard model, preprint, December 2026, doi:10.5281/zenodo.25442552.
+\bibitem{I} D. Goel, A phase-separated state gives the Hubbard doping energy within $3.6$ percent at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25581877.
+\bibitem{II} D. Goel, Splitting into two magnetic phases minimizes the 3D Hubbard doping energy to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25583913.
+\bibitem{III} D. Goel, Splitting into two magnetic phases minimizes the Hubbard doping energy in two dimensions to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25584890.
+\bibitem{KL} D. Kriventsov and F. Lin, Regularity for shape optimizers: the nondegenerate case, Comm. Pure Appl. Math. \textbf{71} (2018), 1535--1596, arXiv:1609.02624.
+\bibitem{MTV} D. Mazzoleni, S. Terracini and B. Velichkov, Regularity of the optimal sets for some spectral functionals, Geom. Funct. Anal. \textbf{27} (2017), 373--426, arXiv:1609.01231.
+\bibitem{Misaki} K. Misaki, Macroscopic spin reduction from two holes in the infinite-$U$ Hubbard model on the square torus, preprint, December 2026, Hexagon (hexagonmath.org) 2612.06523.
+\bibitem{V} D. Goel, Strong repulsion gives the holes in the Hubbard model the energy of a liquid drop at every light doping, preprint, December 2026, doi:10.5281/zenodo.25587401.
+\bibitem{Visscher} P. B. Visscher, Phase separation instability in the Hubbard model, Phys. Rev. B \textbf{10} (1974), 943--945.
+\bibitem{WA} S. R. White and I. Affleck, Density matrix renormalization group analysis of the Nagaoka polaron in the two-dimensional $t$-$J$ model, Phys. Rev. B \textbf{64} (2001), 024411.
+\end{thebibliography}
+
+\end{document}
