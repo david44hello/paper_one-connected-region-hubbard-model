@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-27 14:42:02 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `145ff1f6ec63d711cc11014f6942a69057f717c48ef242bac0e9bd6c72132d57`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-27 14:41:56 UTC** (signed by DigiCert, serial `0x303E4B162DF3889D8FABF38FCDABC8EF`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-27 14:41 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981853 at 2026-12-27 14:47:45 UTC** (block hash `000000000000000000000fbf1ddc45f7384f07e1087ec0a0230af586683e5563`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -1337,7 +1337,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `145ff1f6ec63d711cc11014f6942a69057f717c48ef242bac0e9bd6c72132d57`) at **`2026-12-27 14:41:56 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `145ff1f6ec63d711cc11014f6942a69057f717c48ef242bac0e9bd6c72132d57`) — **Pending Bitcoin confirmation — submitted 2026-12-27 14:41 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `145ff1f6ec63d711cc11014f6942a69057f717c48ef242bac0e9bd6c72132d57`) — **Confirmed in Bitcoin block #981853 at `2026-12-27 14:47:45 UTC`** (block `000000000000000000000fbf1ddc45f7384f07e1087ec0a0230af586683e5563`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25587910
