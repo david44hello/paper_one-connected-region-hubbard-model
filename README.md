@@ -1,9 +1,9 @@
 # Strong Enough Repulsion Gathers Any Fixed Number of Holes in the Hubbard Model into One Connected Ferromagnetic Region
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-24)  
+**Version:** `v2` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/QFPLX.JKBDS  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25587910  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25690305  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25587909
 
 ## Abstract
@@ -18,21 +18,24 @@ The proofs cover the centered energy limits for the Hubbard and projected t-J mo
 
 Lean 4 source: https://github.com/david44hello/paper_one-connected-region-hubbard-model/tree/main/lean
 
-Theorem numbers as in version 1 of the paper.
+Theorem numbers as in version 2 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_one-connected-region-hubbard-model/
 
 ## Contents
 
-- `paper/one_connected_region_hubbard_model_v1.pdf`: the paper (v1, 25 pages).
-- `paper/one_connected_region_hubbard_model_v1.tex`: its LaTeX source.
+- `paper/one_connected_region_hubbard_model_v2.pdf`: the paper (v2, 25 pages).
+- `paper/one_connected_region_hubbard_model_v2.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization.
+- `THIRD_PARTY/`: required license texts for earlier or third-party material.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. All rights reserved.
 - Earlier public files and adapted portions listed by path or revision in `NOTICE` retain their original Apache-2.0 terms (see `NOTICE` and `THIRD_PARTY/Apache-2.0.txt`).
 
 <!-- TIMESTAMP_PROOFS_START -->
@@ -40,8 +43,8 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_one-co
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](timestamps/v1-lean/SHA256SUMS.txt) (1320 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 14:41:56 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 14:41 UTC`)
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 04:12:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981394** (`2026-12-24 04:56:01 UTC`)
+- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_one-connected-region-hubbard-model/blob/main/timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_one-connected-region-hubbard-model/blob/main/timestamps/v1-lean/SHA256SUMS.txt) (1320 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 14:41:56 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 14:41 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_one-connected-region-hubbard-model/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_one-connected-region-hubbard-model/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 04:12:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981394** (`2026-12-24 04:56:01 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
