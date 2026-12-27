@@ -1,6 +1,6 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-
+-- Modified comments only. Dave Goel's original from 595efa3b retains its Apache-2.0 terms. See NOTICE.
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
@@ -371,8 +371,8 @@ def IsInfUGround (d : Dim) (L : ℕ) [NeZero L] (h : ℕ)
   IsGroundState (tJOp (torusGraph d.toNat L) 0)
     (projectedSpace (Site d.toNat L) ⊓ electronSector (Site d.toNat L × Fin 2) (torusSites d L - h)) ρ
 
-/-- States, pure or mixed, of the projected model with `h` holes (`N - h` electrons) whose `H_{tJ}` energy
-exceeds the ground energy `F_h` by at most `η`. -/
+/-- For `h ≤ N` and `U > 0`, pure or mixed states of the projected model with `h` holes
+(`N - h` electrons) whose `H_{tJ}` energy is at most `F_h + η`, where `F_h` is the ground energy. -/
 def IsNearTJGround (d : Dim) (L : ℕ) [NeZero L] (U : ℝ) (h : ℕ) (η : ℝ)
     (ρ : Module.End ℂ (Fock (Site d.toNat L × Fin 2))) : Prop :=
   ρ.IsPositive ∧ LinearMap.trace ℂ (Fock (Site d.toNat L × Fin 2)) ρ = 1 ∧
@@ -380,8 +380,8 @@ def IsNearTJGround (d : Dim) (L : ℕ) [NeZero L] (U : ℝ) (h : ℕ) (η : ℝ)
       electronSector (Site d.toNat L × Fin 2) (torusSites d L - h) ∧
     stateExpect (tJOp (torusGraph d.toNat L) (exchangeJ U)) ρ ≤ torusF d L U h + η
 
-/-- States, pure or mixed, of the projected model with `h` holes whose `U = ∞` kinetic energy
-exceeds the ground energy at `J = 0` by at most `η`. -/
+/-- For `h ≤ N`, pure or mixed states of the projected model with `h` holes whose
+`U = ∞` kinetic energy is at most `η` above the ground energy at `J = 0`. -/
 def IsNearInfUGround (d : Dim) (L : ℕ) [NeZero L] (h : ℕ) (η : ℝ)
     (ρ : Module.End ℂ (Fock (Site d.toNat L × Fin 2))) : Prop :=
   ρ.IsPositive ∧ LinearMap.trace ℂ (Fock (Site d.toNat L × Fin 2)) ρ = 1 ∧

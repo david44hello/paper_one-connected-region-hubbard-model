@@ -15,8 +15,8 @@ open scoped Matrix ComplexOrder
 
 abbrev SpinMatrix := Matrix (Fin 2) (Fin 2) ℂ
 
-/-- A finite set of occupied fibres, their line projections, and a kernel
-extended by zero away from the set. -/
+/-- A finite set of sites and two matrix-valued functions.
+`AdmissibleKernel` imposes the line-projection and zero-extension conditions. -/
 structure Kernel (V : Type) where
   sites : Finset V
   P : V → SpinMatrix

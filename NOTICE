@@ -14,6 +14,10 @@ The Energy and Localization modules in HubbardSurface are extracts from
 Sec5Main. The original version is available at
 https://github.com/david44hello/paper_energy-of-doped-holes-hubbard-model/tree/595efa3be2f2eab785302694a5e09c3618904da0/lean
 
+In lean/HubbardFerro/Model.lean, only comments changed. The descriptions
+of IsNearTJGround and IsNearInfUGround now specify the parameter ranges.
+Dave Goel's original material from 595efa3b retains its Apache-2.0 terms.
+
 The comparison file includes the earlier definitions of the lattice
 models and observables. Earlier code was also adapted for the ground-state
 estimates in this project. Previous Apache grants continue to cover those
@@ -489,7 +493,6 @@ Earlier files preserved byte for byte from 595efa3be2f2eab785302694a5e09c3618904
   lean/HubbardFerro/Holes/TraceNorm.lean
   lean/HubbardFerro/Hooks.lean
   lean/HubbardFerro/Hubbard/Section44.lean
-  lean/HubbardFerro/Model.lean
   lean/HubbardFerro/Sec45/EveryDistance.lean
   lean/HubbardFerro/Spins/Section43.lean
   lean/HubbardFerro/Total/RetainedExcess.lean
