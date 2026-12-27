@@ -1,0 +1,212 @@
+version: v0.4
+project:
+  name: >-
+    Energy, binding and connected regions in strong-repulsion limits of the Hubbard and projected t-J models
+  description: >-
+    On the square (d = 2) and simple cubic (d = 3) lattices take even L ≥ 4, unit hopping, repulsion U >
+    0 and N = L^d. For 0 ≤ h ≤ N, E_h is the total ground energy of hopping plus (U/2) times the sum of
+    (n_x−1)² with N−h electrons. F_h is the total ground energy of projected hopping minus J times the
+    sum of the bond singlet projections with no double occupation and h holes. Each nearest-neighbor bond
+    occurs once, J = 4/U and R = (U/4)^(1/(d+2)). Use the shifted energies X_h = E_h−E_0−h(U/2−2d) and
+    Y_h = F_h−F_0+2dh.
+    The continuum costs e_j and e_j^ℓ are the infima of the energy in (1.1) on Euclidean space and the
+    flat torus of side ℓ > 0, respectively. The j H¹ spinors are orthonormal in L² for physical volume,
+    of total mass ℓ^d on the torus. They have pointwise rank at most one almost everywhere. For the real
+    infimum require finite volume of the positive set and integrable kinetic density. The energy
+    integrates the squared derivatives parallel to their common line and α_d times the squared orthogonal
+    derivatives over the positive set. It adds a times the volume of that set. Here a is the limit of
+    −F_0/(JN) through even sides. The coefficient α_d = (1−γ_d)/(1+γ_d) uses γ_2 = 1−2/π and γ_3 = G(0) −
+    G(2e₁), with G the Green function for the positive lattice Laplacian 6I minus adjacency. For unit
+    ball volume τ_d, put A = τ_d/(2π)^d, κ_d = (a(1+d/2)/A)^(2/(d+2)) and ρ_* = A κ_d^(d/2).
+    Theorem 1.1. For each fixed integer j ≥ 1 both continuum infima are attained. As R tends to infinity,
+    R²X_j and R²Y_j both converge to e_j when L/R tends to infinity and to e_j^ℓ when L/R tends to ℓ > 0.
+    Theorem 1.2. For each j ≥ 1 every minimizer in either geometry has compact connected essential
+    support equal almost everywhere to its positive set. In Euclidean space e_(j+k) < e_j + e_k for all
+    integers j,k ≥ 1.
+    Corollary 1.3. For each fixed j,k ≥ 1 there are g,R₀ > 0 such that R ≥ R₀ and even L ≥ 4 with L ≥ R₀
+    R imply E_j + E_k − E_(j+k) − E_0 ≥ g/R² and the same bound for F. The thresholds ensure j+k ≤ N.
+    Theorem 1.4. Fix j ≥ 1 and ℓ > 0. On each even torus of side L ≥ 4 require j ≤ N. Take pure or mixed
+    Hubbard ground states with N−j electrons or projected ground states with j holes. As R tends to
+    infinity and L/R tends to ℓ, the probability of any double occupation tends to zero. Along one
+    subsequence there is a mixture m of symmetric j-point laws p. For m-almost every p the intensity has
+    a density of mass j, positive almost everywhere on its support Σ_p, the connected support of a
+    continuum minimizer on that torus. All points lie in Σ_p almost surely. For every symmetric
+    continuous real-valued position test G, the position expectation tends to the m-average of p(G). For
+    every continuous real-valued spatial test f, the joint expectation of G with the singlet sum weighted
+    by the endpoint average of f and divided by R^d tends to the m-average of the product p(G) · a ·
+    ∫_{Σ_pᶜ} f. Positions use the factor ℓ/L. Both the position observable and the joint
+    position-exchange observable vanish on double occupation.
+    Theorem 1.5. One C > 0 depending only on d works for all j ≥ 1. Write D = C j^(1/d). All cubes are
+    closed and parallel to the axes, with wraparound allowed on a torus. For ℓ ≥ D, e_j^ℓ = e_j. Every
+    Euclidean minimizer and every such torus minimizer has support in a cube of side D/4 and support
+    volume within C j^(1−1/(2d)) of j/ρ_*. For each fixed j and ζ > 0 there are R₀,ε > 0. If R ≥ R₀, L ≥
+    D R and j ≤ N, in any projected j-hole state of energy at most F_j + ε/R², with probability at least
+    1−ζ there exists a cube of side D R/2 containing all j holes. The cube can depend on the observed
+    configuration. Under the additional condition L^d ≤ ε U²/R² the joint event of no double occupation
+    and such containment has probability at least 1−ζ in any Hubbard ground state with N−j electrons.
+  authors: [Dave Goel]
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.str-el, math.AP]
+  msc2020: [82B10, 82D40, 49Q10, 35R35]
+sources:
+- title: "Strong Enough Repulsion Gathers Any Fixed Number of Holes in the Hubbard Model into One Connected Ferromagnetic Region"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25587909
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25587910
+  relationship: formalizes
+  note: >-
+    Version 1, December 24, 2026, DOI 10.5281/zenodo.25587910. The comparison covers Theorems 1.1,
+    1.2, 1.4 and 1.5 and Corollary 1.3. The library also includes the numbered results of Sections 2–6.
+- title: "Strong Repulsion Gives the Holes in the Hubbard Model the Energy of a Liquid Drop at Every Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25587402
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25587402
+  relationship: background
+  note: >-
+    Version 1 of the work cited as 10.5281/zenodo.25587401. The lattice localization estimates,
+    the Fermi constants, the exchange estimates and the box construction.
+- title: "Light Doping Makes the Strongly Repulsive Hubbard Model Ferromagnetic on the Scale of the Holes"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25586833
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25586833
+  relationship: background
+  note: >-
+    The finite-volume definitions used by the lattice proofs, including projected states and singlet measurements.
+- title: "Splitting into Two Magnetic Phases Minimizes the Hubbard Doping Energy in Two Dimensions to Leading Order at Strong Repulsion and Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25584890
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25584890
+  relationship: background
+  note: >-
+    Two-dimensional kinetic estimates for nonconstant spin directions.
+- title: "Splitting into Two Magnetic Phases Minimizes the 3D Hubbard Doping Energy to Leading Order at Strong Repulsion and Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25583913
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25583913
+  relationship: background
+  note: >-
+    Three-dimensional kinetic estimates for nonconstant spin directions.
+- title: "A Phase-Separated State Gives the Hubbard Doping Energy Within 3.6 Percent at Strong Repulsion and Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25581877
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25581877
+  relationship: background
+  note: >-
+    The low-doping comparison and fermionic lattice estimates.
+- title: "Two Holes Bind and Magnetic Phases Coexist in the Repulsive Hubbard Model"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25442552
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25442552
+  relationship: background
+  note: >-
+    The fermion representation, undoped exchange density and comparison of ground energies.
+related_formalizations:
+- id: https://github.com/david44hello/paper_energy-of-doped-holes-hubbard-model/tree/595efa3be2f2eab785302694a5e09c3618904da0/lean
+  relationship: builds-on
+  note: >-
+    The included lattice proofs use this earlier formalization and its dependencies.
+    The new results treat fixed hole counts and prove the sharp continuum limit and connectedness.
+- id: https://github.com/scottnarmstrong/drift-lean/tree/6b06284f5acddb27c637b46ac6bd84f02bd1c646
+  relationship: builds-on
+  note: >-
+    Parts of the scalar compactness argument are adapted for the Euclidean spinor fields here.
+- id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: builds-on
+  note: >-
+    The proof of closedness uses an adaptation of the Sobolev calculus for the Bernoulli problem.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Energy, binding and connected regions in strong-repulsion limits of the Hubbard and projected t-J models
+  abstract: >-
+    Fix a positive hole count j on the square or simple cubic lattice, with U > 0, even L ≥ 4
+    and j ≤ L^d. As U tends to infinity,
+    the two scaled excess energies of the centered Hubbard and projected t-J models converge
+    to the Euclidean cost e_j if L/R tends to infinity. They converge to the periodic cost
+    e_j^ℓ if L/R tends to a finite ℓ > 0.
+    Minimizers have connected essential support and the Euclidean costs bind strictly.
+    For ground states in the same limit with L/R tending to ℓ > 0, a common subsequence
+    describes hole positions and exchange measurements by a mixture of laws on connected regions.
+    For fixed j and tolerance ζ > 0, clustering holds for projected states within ε/R² of the
+    ground energy when R and L/R are sufficiently large, and for Hubbard ground states under the
+    additional volume bound L^d ≤ ε U²/R².
+status:
+  scope: >-
+    The comparison covers the five main results of version 1 with their definitions and hypotheses.
+    All five are proved using only the standard axioms. No external theorems or computations are
+    assumed. The library also proves the supporting results listed in CLAIM_MAP.tsv.
+    Decimal approximations, historical discussion and physical interpretations beyond the stated
+    energy and observable limits are outside the comparison. The zero counts concern the solution
+    and its library. RegistryChallenge contains the five open statements for comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The real-valued infimum uses finite phase volume. The kinetic term is integrable for admissible
+    fields, and infinite phase volume cannot realize a finite minimum. Support is essential support.
+    Energy limits permit an initial segment with fewer sites than holes. Natural subtraction there
+    gives the vacuum sector. Scaling guarantees eventual admissibility. Tests are real-valued and
+    continuous. The mixture is a probability measure on all j-point laws and gives full mass
+    to the symmetric laws. The exchange density is written
+    as a limsup and proved to be a positive limit. The result also includes the Euclidean support bounds in
+    Proposition 3.1. See WHAT_TO_READ.md for the proofs and conventions.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: HubbardRegion.Paper
+  statements:
+  - source: "Theorem 1.1. In dimension 2 or 3 on the geometries and even lattices above. For each fixed integer j ≥ 1 both continuum infima are attained. As R tends to infinity, R²X_j and R²Y_j both converge to e_j when L/R tends to infinity and to e_j^ℓ when L/R tends to ℓ > 0."
+    lean: HubbardRegion.Paper.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2. In dimension 2 or 3 on the geometries and even lattices above. For each j ≥ 1 every minimizer in either geometry has compact connected essential support equal almost everywhere to its positive set. In Euclidean space e_(j+k) < e_j + e_k for all integers j,k ≥ 1."
+    lean: HubbardRegion.Paper.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.3. In dimension 2 or 3 on the geometries and even lattices above. For each fixed j,k ≥ 1 there are g,R₀ > 0 such that R ≥ R₀ and even L ≥ 4 with L ≥ R₀ R imply E_j + E_k − E_(j+k) − E_0 ≥ g/R² and the same bound for F. The thresholds ensure j+k ≤ N."
+    lean: HubbardRegion.Paper.corollary_1_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4. In dimension 2 or 3 on the geometries and even lattices above. Fix j ≥ 1 and ℓ > 0. On each even torus of side L ≥ 4 require j ≤ N. Take pure or mixed Hubbard ground states with N−j electrons or projected ground states with j holes. As R tends to infinity and L/R tends to ℓ, the probability of any double occupation tends to zero. Along one subsequence there is a mixture m of symmetric j-point laws p. For m-almost every p the intensity has a density of mass j, positive almost everywhere on its support Σ_p, the connected support of a continuum minimizer on that torus. All points lie in Σ_p almost surely. For every symmetric continuous real-valued position test G, the position expectation tends to the m-average of p(G). For every continuous real-valued spatial test f, the joint expectation of G with the singlet sum weighted by the endpoint average of f and divided by R^d tends to the m-average of the product p(G) · a · ∫_{Σ_pᶜ} f. Positions use the factor ℓ/L. Both the position observable and the joint position-exchange observable vanish on double occupation."
+    lean: HubbardRegion.Paper.theorem_1_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5. In dimension 2 or 3 on the geometries and even lattices above. One C > 0 depending only on d works for all j ≥ 1. Write D = C j^(1/d). All cubes are closed and parallel to the axes, with wraparound allowed on a torus. For ℓ ≥ D, e_j^ℓ = e_j. Every Euclidean minimizer and every such torus minimizer has support in a cube of side D/4 and support volume within C j^(1−1/(2d)) of j/ρ_*. For each fixed j and ζ > 0 there are R₀,ε > 0. If R ≥ R₀, L ≥ D R and j ≤ N, in any projected j-hole state of energy at most F_j + ε/R², with probability at least 1−ζ there exists a cube of side D R/2 containing all j holes. The cube can depend on the observed configuration. Under the additional condition L^d ≤ ε U²/R² the joint event of no double occupation and such containment has probability at least 1−ζ in any Hubbard ground state with N−j electrons."
+    lean: HubbardRegion.Paper.theorem_1_5
+    module: RegistryChallenge
+    status: proved

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HubbardRegion.Paper.theorem_1_1",
+    "HubbardRegion.Paper.theorem_1_2",
+    "HubbardRegion.Paper.corollary_1_3",
+    "HubbardRegion.Paper.theorem_1_4",
+    "HubbardRegion.Paper.theorem_1_5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
