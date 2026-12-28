@@ -1,14 +1,14 @@
-# Strong Enough Repulsion Gathers Any Fixed Number of Holes in the Hubbard Model into One Connected Ferromagnetic Region
+# Strong Enough Repulsion Gathers Any Fixed Number of Holes in the Hubbard Model into One Ferromagnetic Region
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-27)  
+**Version:** `v3` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/QFPLX.JKBDS  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25690305  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25714978  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25587909
 
 ## Abstract
 
-Emery, Kivelson and Lin proposed in 1990 that a lightly doped antiferromagnet separates into two phases, one that contains all the holes and an antiferromagnet without holes. We prove this for the Hubbard model with nearest neighbor hops on the square and the simple cubic lattice (d = 2 and d = 3) at large repulsion U, in the following sense. Let R = (U/4)^(1/(d+2)), and consider j holes in the half-filled model on a torus of side ℓR, for any fixed j and ℓ. So the density of the holes is any fixed number in units of R^(-d). In the limit U → ∞ all holes of a ground state lie in one connected region, which at high density can be the whole torus. This region is ferromagnetic: the pairs of neighboring spins in it are in triplet states, apart from a vanishing fraction of them, and the direction of the spins may still turn slowly across it. The spins in the rest of the lattice have the exchange energy of the antiferromagnet. If the density of the holes is at most a fixed multiple of R^(-d), then all holes lie, with a probability close to one, in one cube whose volume is at most a fixed multiple of the volume of the optimal region. This holds on tori of every larger size for the t-J model that belongs to the Hubbard model, and up to a size that is a power of U for the Hubbard model itself. Moreover any number of holes binds, which was known for two holes: the energy of j + k holes is lower than that of j holes and k holes far from each other, by a positive multiple of R^(-2). How large U has to be depends on the number of the holes, so this is not a statement at a fixed U in the thermodynamic limit. For the proof we show that the energy of the holes is given by a problem in the continuum, where j free fermions move in a region in which the direction of the spins may turn, and they pay for the volume of the region and for the turning. The constant in front of the energy of the turning is given by a resistor network, it is 1/(π - 1) on the square lattice. If the optimal region had two parts, they could be moved until they touch, and a small ball could be opened at the contact. This lowers the kinetic energy by more than the volume costs, because at the contact the wave functions of the holes are asymptotically linear functions of the distance from a plane, and the direction of the spins is asymptotically constant.
+When a few electrons are taken out of an antiferromagnet with strong repulsion, do the empty sites, called holes, gather in one place? Visscher in 1974 and Emery, Kivelson and Lin in 1990 proposed that the crystal separates into an antiferromagnet and a ferromagnet that is rich in holes. We study the Hubbard model on the square and the simple cubic lattice, and prove that all holes of a ground state lie in one connected region, whose place need not be fixed. This holds for any fixed number of holes in the limit of strong repulsion, on periodic crystals with an even side proportional to a fixed power of the repulsion. Nearly all neighboring spins in this region are parallel, and the other spins have the exchange energy of an antiferromagnet without holes. Any two groups of holes of fixed sizes bind at strong enough repulsion on large crystals, which was known for two single holes. A fixed density of holes at a fixed repulsion is not covered. The main step is geometric: two separate regions could be moved until they touch, and joining them there would lower the energy.
 
 ## Lean 4 Verification
 
@@ -18,14 +18,15 @@ The proofs cover the centered energy limits for the Hubbard and projected t-J mo
 
 Lean 4 source: https://github.com/david44hello/paper_one-connected-region-hubbard-model/tree/main/lean
 
-Theorem numbers as in version 2 of the paper.
+Theorem numbers as in version 3 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_one-connected-region-hubbard-model/
 
 ## Contents
 
-- `paper/one_connected_region_hubbard_model_v2.pdf`: the paper (v2, 25 pages).
-- `paper/one_connected_region_hubbard_model_v2.tex`: its LaTeX source.
+- `paper/one_connected_region_hubbard_model_v3.pdf`: the paper (v3, 33 pages).
+- `paper/one_connected_region_hubbard_model_v3.tex`: its LaTeX source.
+- `paper/fig_region.pdf, paper/fig_energy.pdf, paper/fig_contact.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `THIRD_PARTY/`: required license texts for earlier or third-party material.
 - `SHA256SUMS`: checksums of the files.
